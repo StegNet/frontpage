@@ -50,9 +50,6 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		-X-Powered-By
 		-Server
-
-		# Default: revalidate HTML so deploys are picked up immediately.
-		Cache-Control "no-cache"
 	}
 }
 
@@ -65,6 +62,7 @@
 
 	# A static site only needs GET and HEAD.
 	@unsupported not method GET HEAD
+	header @unsupported Allow "GET, HEAD"
 	respond @unsupported 405
 
 	# Never serve dotfiles that slip into the build, except /.well-known/.
@@ -75,8 +73,20 @@
 	respond @hidden 404
 
 	# Hashed, content-addressed assets never change — cache them hard.
+	# Everything else revalidates so deploys show up at once. The matchers
+	# don't overlap: a catch-all header would win and undo the immutable one.
 	@immutable path /_next/static/* /_next/image/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@revalidate not path /_next/static/* /_next/image/*
+	header @revalidate Cache-Control "no-cache"
+
+	# Prefetch data: the browser asks for /about/__next.about.__PAGE__.txt,
+	# the export writes /about/__next.about/__PAGE__.txt (and one level deeper
+	# for nested routes like /privacy/hr).
+	@segment path_regexp segment ^(.*)/__next\.([^./]+)\.__PAGE__\.txt$
+	rewrite @segment {re.segment.1}/__next.{re.segment.2}/__PAGE__.txt
+	@segment2 path_regexp segment2 ^(.*)/__next\.([^./]+)\.([^./]+)\.__PAGE__\.txt$
+	rewrite @segment2 {re.segment2.1}/__next.{re.segment2.2}/{re.segment2.3}/__PAGE__.txt
 
 	# Clean URLs: resolve Next export's per-route .html files, else a real 404
 	# (handle_errors below serves Next's exported 404 page with that status).
@@ -87,6 +97,7 @@
 	# Serve Next's exported 404 page with the right status.
 	handle_errors {
 		import response_headers
+		header Cache-Control "no-cache"
 		@notfound expression {err.status_code} == 404
 		rewrite @notfound /404.html
 		file_server
