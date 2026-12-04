@@ -9,13 +9,16 @@ export const org = {
   oib: '58269598155',
   // Registry number in the Croatian Register of Associations (Registar udruga).
   registryNumber: '18003779',
-  email: 'max@stegnet.com',
+  // Shown on the contact page, in the footer and in the ready-made emails.
+  email: 'management@stegnet.com',
+  // The general contact named in the privacy policy.
+  policyEmail: 'max@stegnet.com',
   // Data Protection Officer (GDPR art. 37–39).
   dpo: {
     name: 'Karlo Babić',
-    // Shown on the contact page and in the footer.
+    // Contact page, footer, and "Your rights" in the privacy policy.
     email: 'data-protection@stegnet.com',
-    // The DPO's own address, named in the privacy policy.
+    // The DPO's own address, named under "Who we are" in the privacy policy.
     policyEmail: 'kbabic@stegnet.com',
   },
   address: {
