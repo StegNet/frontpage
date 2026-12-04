@@ -15,6 +15,22 @@ export default defineConfig({
     // Screenshots are the whole point: no traces/videos to keep runs fast.
     trace: 'off',
     video: 'off',
+    // A choice is already saved, so the privacy banner stays out of shots.
+    // privacy.spec.ts clears this to test the banner itself.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://localhost:3100',
+          localStorage: [
+            {
+              name: 'privacy-choices',
+              value: JSON.stringify({ monitoring: true, replay: false }),
+            },
+          ],
+        },
+      ],
+    },
   },
   projects: [
     {
