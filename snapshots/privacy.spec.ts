@@ -122,14 +122,46 @@ test('privacy policy names the controller and the DPO', async ({ page }) => {
       main.getByRole('heading', { level: 2, name: new RegExp(`^${n}\\. `) }),
     ).toBeVisible();
   }
-  const dpo = main.getByRole('link', { name: org.dpo.policyEmail });
-  await expect(dpo.first()).toHaveAttribute(
-    'href',
-    `mailto:${org.dpo.policyEmail}`,
-  );
+  // Who we are: the general contact and the DPO's own address.
+  const who = main.getByRole('region', { name: '1. Who we are' });
   await expect(
-    main.getByRole('link', { name: org.email, exact: true }),
-  ).toHaveAttribute('href', `mailto:${org.email}`);
+    who.getByRole('link', { name: org.policyEmail, exact: true }),
+  ).toHaveAttribute('href', `mailto:${org.policyEmail}`);
+  await expect(
+    who.getByRole('link', { name: org.dpo.policyEmail }),
+  ).toHaveAttribute('href', `mailto:${org.dpo.policyEmail}`);
+  // Your rights: the shared data protection address.
+  const rights = main.getByRole('region', { name: '8. Your rights' });
+  await expect(
+    rights.getByRole('link', { name: org.dpo.email }),
+  ).toHaveAttribute('href', `mailto:${org.dpo.email}`);
+  await expect(
+    main.getByRole('link', { name: 'Hrvatska verzija' }),
+  ).toHaveAttribute('href', '/privacy/hr');
+});
+
+test('Croatian privacy policy matches the English one', async ({ page }) => {
+  await page.goto('/privacy/hr');
+  const article = page.getByRole('main').locator('article');
+  await expect(article).toHaveAttribute('lang', 'hr');
+  await expect(
+    article.getByRole('heading', { level: 1, name: 'Politika privatnosti' }),
+  ).toBeVisible();
+  await expect(article).toContainText(
+    'Verzija 1.0 · Na snazi od 4. prosinca 2026.',
+  );
+  const sections = (lang: string) =>
+    page
+      .goto(lang === 'hr' ? '/privacy/hr' : '/privacy')
+      .then(() => page.getByRole('main').locator('article > section').count());
+  expect(await sections('hr')).toBe(await sections('en'));
+  await page.goto('/privacy/hr');
+  await expect(
+    page.getByRole('link', { name: org.dpo.email }).first(),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'English version' }),
+  ).toHaveAttribute('href', '/privacy');
 });
 
 test('every page links to the policy and the DPO', async ({ page }) => {
