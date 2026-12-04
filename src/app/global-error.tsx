@@ -1,8 +1,8 @@
 'use client';
 
-import * as Sentry from '@sentry/nextjs';
 import NextError from 'next/error';
 import { useEffect } from 'react';
+import { captureException } from '@/lib/monitoring';
 
 export default function GlobalError({
   error,
@@ -10,7 +10,8 @@ export default function GlobalError({
   error: Error & { digest?: string };
 }) {
   useEffect(() => {
-    Sentry.captureException(error);
+    // Only reaches Sentry if the visitor allows monitoring.
+    captureException(error);
   }, [error]);
 
   return (
