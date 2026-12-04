@@ -96,22 +96,22 @@ export function PrivacyBanner() {
       ) : (
         <>
           <p className="mt-2 text-muted-foreground">
-            May we record replays of your visit to help us fix bugs? We would
-            see clicks, scrolls and page changes, with all text masked and
-            images blocked. Nothing is recorded unless you agree.
+            May we use Sentry to find and fix bugs? It would receive error and
+            performance reports and replays of your visit, with all text masked
+            and images blocked. Nothing is sent unless you agree.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Button
               variant="outline"
               onClick={() => choose({ monitoring: true, replay: true })}
             >
-              Allow replays
+              Allow all
             </Button>
             <Button
               variant="outline"
-              onClick={() => choose({ ...defaultChoices, replay: false })}
+              onClick={() => choose({ monitoring: false, replay: false })}
             >
-              No thanks
+              Reject all
             </Button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -162,7 +162,7 @@ function ChoicesForm({
         />
         <Choice
           label="Error and performance monitoring"
-          description="Sends a report to Sentry when a page breaks or loads slowly. On unless you switch it off."
+          description="Sends Sentry a report when a page breaks, and how long pages take to load. Only with your consent."
           checked={monitoring}
           onChange={setMonitoring}
         />
@@ -171,7 +171,7 @@ function ChoicesForm({
           description={
             monitoring
               ? 'Records clicks, scrolls and page changes, with all text masked and images blocked. Only with your consent.'
-              : 'Needs error and performance monitoring, which is switched off.'
+              : 'Needs error and performance monitoring to be on.'
           }
           checked={monitoring && replay}
           disabled={!monitoring}
