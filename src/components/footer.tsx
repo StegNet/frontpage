@@ -14,7 +14,7 @@ export function Footer() {
         aria-label="Footer"
         className="mb-4 flex flex-wrap justify-center gap-x-2 gap-y-1"
       >
-        {navLinks.map((link) => (
+        {[...navLinks, { href: '/privacy', label: 'Privacy' }].map((link) => (
           <Link
             key={link.href}
             href={link.href}
