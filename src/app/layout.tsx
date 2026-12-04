@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ModeToggle } from '@/components/theme-switcher';
 import { Footer } from '@/components/footer';
+import { PrivacyBanner } from '@/components/privacy-banner';
 import { SiteNav } from '@/components/site-nav';
 import { org } from '@/lib/org';
 import { LoggerProvider } from '@/lib/logger-context';
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             </div>
             {children}
             <Footer />
+            <PrivacyBanner />
           </ThemeProvider>
         </LoggerProvider>
       </body>
