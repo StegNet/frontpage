@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { org } from '../src/lib/org';
 
 const stored = (page: Page) =>
   page.evaluate(() => localStorage.getItem('privacy-choices'));
@@ -73,4 +74,40 @@ test.describe('privacy choices banner', () => {
       replay: false,
     });
   });
+});
+
+test('privacy policy names the controller and the DPO', async ({ page }) => {
+  await page.goto('/privacy');
+  const main = page.getByRole('main');
+  await expect(
+    main.getByRole('heading', { level: 1, name: 'Privacy policy' }),
+  ).toBeVisible();
+  await expect(main).toContainText('Version 1.0 · Effective 4 December 2026');
+  await expect(main).toContainText(org.legalName);
+  for (const n of [1, 3, 4, 8, 10]) {
+    await expect(
+      main.getByRole('heading', { level: 2, name: new RegExp(`^${n}\\. `) }),
+    ).toBeVisible();
+  }
+  const dpo = main.getByRole('link', { name: org.dpo.policyEmail });
+  await expect(dpo.first()).toHaveAttribute(
+    'href',
+    `mailto:${org.dpo.policyEmail}`,
+  );
+  await expect(
+    main.getByRole('link', { name: org.email, exact: true }),
+  ).toHaveAttribute('href', `mailto:${org.email}`);
+});
+
+test('every page links to the policy and the DPO', async ({ page }) => {
+  for (const route of ['/', '/about', '/contact', '/privacy']) {
+    await page.goto(route);
+    const footer = page.getByRole('contentinfo');
+    await expect(
+      footer.getByRole('link', { name: 'Privacy', exact: true }),
+    ).toHaveAttribute('href', '/privacy');
+    await expect(
+      footer.getByRole('link', { name: org.dpo.email }),
+    ).toHaveAttribute('href', `mailto:${org.dpo.email}`);
+  }
 });
