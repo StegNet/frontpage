@@ -1,7 +1,7 @@
 // Runs in the browser before the page becomes interactive.
 // Sentry follows the visitor's privacy choices: see src/lib/monitoring.ts.
 
-import { configure, getConsoleSink, withFilter } from '@logtape/logtape';
+import { configureSync, getConsoleSink, withFilter } from '@logtape/logtape';
 import { isDevelopment } from '@/lib/environment';
 import {
   applyChoices,
@@ -15,7 +15,7 @@ void applyChoices(readChoices() ?? defaultChoices);
 
 export const onRouterTransitionStart = captureRouterTransitionStart;
 
-await configure({
+configureSync({
   sinks: {
     console: withFilter(getConsoleSink(), isDevelopment ? 'debug' : 'info'),
     // Only problems go to Sentry, not a log line for every page view.
