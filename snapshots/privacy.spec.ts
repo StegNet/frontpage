@@ -1,8 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { org } from '../src/lib/org';
 
-const stored = (page: Page) =>
-  page.evaluate(() => localStorage.getItem('privacy-choices'));
+const stored = async (page: Page) => {
+  const raw = await page.evaluate(() =>
+    localStorage.getItem('privacy-choices'),
+  );
+  return raw === null ? null : JSON.parse(raw);
+};
 
 test.describe('privacy choices banner', () => {
   // Start with nothing saved, like a first visit.
@@ -22,12 +26,15 @@ test.describe('privacy choices banner', () => {
     ).toBeNull();
   });
 
-  test('"No thanks" is remembered and keeps replay off', async ({ page }) => {
+  test('"Reject all" is remembered and keeps everything off', async ({
+    page,
+  }) => {
     await page.goto('/');
-    await banner(page).getByRole('button', { name: 'No thanks' }).click();
+    await banner(page).getByRole('button', { name: 'Reject all' }).click();
     await expect(banner(page)).toBeHidden();
-    expect(JSON.parse((await stored(page))!)).toEqual({
-      monitoring: true,
+    expect(await stored(page)).toEqual({
+      v: 2,
+      monitoring: false,
       replay: false,
     });
     await page.reload();
@@ -35,19 +42,44 @@ test.describe('privacy choices banner', () => {
     await expect(banner(page)).toBeHidden();
   });
 
-  test('"Allow replays" stores consent', async ({ page }) => {
+  test('"Allow all" stores consent to both', async ({ page }) => {
     await page.goto('/about');
-    await banner(page).getByRole('button', { name: 'Allow replays' }).click();
+    await banner(page).getByRole('button', { name: 'Allow all' }).click();
     await expect(banner(page)).toBeHidden();
-    expect(JSON.parse((await stored(page))!)).toEqual({
+    expect(await stored(page)).toEqual({
+      v: 2,
       monitoring: true,
       replay: true,
     });
   });
 
+  test('optional items start unticked', async ({ page }) => {
+    await page.goto('/');
+    await banner(page).getByRole('button', { name: 'More choices' }).click();
+    await expect(
+      banner(page).getByRole('checkbox', {
+        name: 'Error and performance monitoring',
+      }),
+    ).not.toBeChecked();
+    await expect(
+      banner(page).getByRole('checkbox', { name: 'Session replay' }),
+    ).not.toBeChecked();
+  });
+
+  test('a choice made under older terms is asked again', async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'privacy-choices',
+        JSON.stringify({ monitoring: true, replay: false }),
+      ),
+    );
+    await page.goto('/');
+    await expect(banner(page)).toBeVisible();
+  });
+
   test('consent can be withdrawn from the footer', async ({ page }) => {
     await page.goto('/contact');
-    await banner(page).getByRole('button', { name: 'Allow replays' }).click();
+    await banner(page).getByRole('button', { name: 'Allow all' }).click();
     await page.getByRole('button', { name: 'Privacy settings' }).click();
     await expect(banner(page)).toBeVisible();
     await expect(banner(page)).toBeFocused();
@@ -69,7 +101,8 @@ test.describe('privacy choices banner', () => {
     await expect(replay).not.toBeChecked();
     await banner(page).getByRole('button', { name: 'Save choices' }).click();
     await expect(banner(page)).toBeHidden();
-    expect(JSON.parse((await stored(page))!)).toEqual({
+    expect(await stored(page)).toEqual({
+      v: 2,
       monitoring: false,
       replay: false,
     });

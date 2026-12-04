@@ -25,7 +25,7 @@ export default defineConfig({
           localStorage: [
             {
               name: 'privacy-choices',
-              value: JSON.stringify({ monitoring: true, replay: false }),
+              value: JSON.stringify({ v: 2, monitoring: false, replay: false }),
             },
           ],
         },

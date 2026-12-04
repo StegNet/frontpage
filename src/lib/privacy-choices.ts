@@ -1,16 +1,20 @@
 // The visitor's privacy choices, kept in local storage (listed in the privacy
 // policy). No Sentry import here, so the banner stays light.
 
+// Both need consent: Sentry's script reads details from the visitor's device
+// (ePrivacy art. 5(3), in Croatia the ZEK), so both stay off until a yes.
 export type PrivacyChoices = {
-  /** Error and performance monitoring. Legitimate interest: on unless refused. */
+  /** Error and performance monitoring (Sentry). */
   monitoring: boolean;
-  /** Session replay. Consent: off until the visitor agrees. */
+  /** Session replay (Sentry). Needs monitoring. */
   replay: boolean;
 };
 
 export const STORAGE_KEY = 'privacy-choices';
+// Bump when the choices or their purposes change, so everyone is asked again.
+const VERSION = 2;
 export const defaultChoices: PrivacyChoices = {
-  monitoring: true,
+  monitoring: false,
   replay: false,
 };
 
@@ -29,9 +33,11 @@ export function readRawChoices(): string | null {
 export function parseChoices(raw: string | null): PrivacyChoices | null {
   if (!raw) return null;
   try {
-    const value = JSON.parse(raw) as Partial<PrivacyChoices>;
-    const monitoring = value.monitoring !== false;
-    // Replay only counts with an explicit yes, and needs monitoring.
+    const value = JSON.parse(raw) as Partial<PrivacyChoices> & { v?: number };
+    // A choice made for older purposes doesn't count: ask again.
+    if (value.v !== VERSION) return null;
+    // Only an explicit yes counts, and replay needs monitoring.
+    const monitoring = value.monitoring === true;
     return { monitoring, replay: monitoring && value.replay === true };
   } catch {
     return null;
@@ -46,7 +52,10 @@ export function readChoices(): PrivacyChoices | null {
 export function saveChoices(choices: PrivacyChoices): boolean {
   let saved = true;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(choices));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ v: VERSION, ...choices }),
+    );
   } catch {
     saved = false;
   }
