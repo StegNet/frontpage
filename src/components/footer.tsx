@@ -37,6 +37,15 @@ export function Footer() {
             {org.email}
           </a>
         </p>
+        <p>
+          Data protection:{' '}
+          <a
+            href={`mailto:${org.dpo.email}`}
+            className="text-foreground hover:underline"
+          >
+            {org.dpo.email}
+          </a>
+        </p>
         <p className="mt-2">
           OIB: <span className="font-mono text-foreground">{org.oib}</span>
           {' · '}

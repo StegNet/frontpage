@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { emailTemplates } from '../src/lib/mailto';
 import { formattedAddress, org } from '../src/lib/org';
 
 // Exercise the exported page with the existing Playwright harness. Clipboard
@@ -229,4 +230,18 @@ test('retrying after a clipboard error removes guidance and confirms success', a
   await button.click();
   await expect(status).toHaveText('Copied email address');
   await expect(page.getByText(/Couldn't copy\./)).toHaveCount(0);
+});
+
+test('contact page has a ready-made email for the DPO', async ({ page }) => {
+  await page.goto('/contact');
+  const section = page.getByRole('region', { name: 'Data protection' });
+  await expect(section).toContainText(org.dpo.name);
+  const link = section.getByRole('link', { name: 'Write to the DPO' });
+  const url = new URL((await link.getAttribute('href'))!);
+  expect(url.protocol).toBe('mailto:');
+  expect(url.pathname).toBe(org.dpo.email);
+  expect(url.searchParams.get('subject')).toBe(
+    emailTemplates.dataProtection.subject,
+  );
+  expect(url.searchParams.get('body')).toBe(emailTemplates.dataProtection.body);
 });
