@@ -12,26 +12,67 @@
 #   }
 #
 # (Caddy will provision and renew a Let's Encrypt certificate automatically.)
+{
+	# No admin API: config only changes with a new image.
+	admin off
+
+	servers {
+		# Drop slow or oversized requests (slowloris and similar).
+		timeouts {
+			read_header 10s
+			read_body 10s
+			idle 2m
+		}
+		max_header_size 16KB
+	}
+}
+
+# Response headers. Imported twice: Caddy drops headers set before an error,
+# so handle_errors needs them again (the 404 page runs scripts too).
+(response_headers) {
+	header {
+		# Enable Sentry browser profiling (replaces the removed Next headers()).
+		Document-Policy "js-profiling"
+
+		# Security headers.
+		# CSP: the static export has inline scripts and styles, so they need
+		# 'unsafe-inline' (nonces need a server). Errors only go to Sentry's EU
+		# region, as the privacy policy says. Cloudflare's own scripts load
+		# from /cdn-cgi/ on this domain, so 'self' covers them. Session replay
+		# (only with consent) compresses in a blob: worker.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.ingest.de.sentry.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-X-Powered-By
+		-Server
+
+		# Default: revalidate HTML so deploys are picked up immediately.
+		Cache-Control "no-cache"
+	}
+}
 
 :8080 {
 	root * /srv
 
 	encode zstd gzip
 
-	# Response headers.
-	header {
-		# Enable Sentry browser profiling (replaces the removed Next headers()).
-		Document-Policy "js-profiling"
+	import response_headers
 
-		# Baseline security headers.
-		X-Content-Type-Options "nosniff"
-		X-Frame-Options "SAMEORIGIN"
-		Referrer-Policy "strict-origin-when-cross-origin"
-		-X-Powered-By
+	# A static site only needs GET and HEAD.
+	@unsupported not method GET HEAD
+	respond @unsupported 405
 
-		# Default: revalidate HTML so deploys are picked up immediately.
-		Cache-Control "no-cache"
+	# Never serve dotfiles that slip into the build, except /.well-known/.
+	@hidden {
+		path */.*
+		not path /.well-known/*
 	}
+	respond @hidden 404
 
 	# Hashed, content-addressed assets never change — cache them hard.
 	@immutable path /_next/static/* /_next/image/*
@@ -45,6 +86,7 @@
 
 	# Serve Next's exported 404 page with the right status.
 	handle_errors {
+		import response_headers
 		@notfound expression {err.status_code} == 404
 		rewrite @notfound /404.html
 		file_server
