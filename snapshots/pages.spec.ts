@@ -10,6 +10,7 @@ const pages = [
   { slug: 'home', route: '/' },
   { slug: 'about', route: '/about' },
   { slug: 'contact', route: '/contact' },
+  { slug: 'privacy', route: '/privacy' },
   { slug: 'not-found', route: '/this-page-does-not-exist' },
 ] as const;
 
