@@ -80,14 +80,6 @@
 	@revalidate not path /_next/static/* /_next/image/*
 	header @revalidate Cache-Control "no-cache"
 
-	# Prefetch data: the browser asks for /about/__next.about.__PAGE__.txt,
-	# the export writes /about/__next.about/__PAGE__.txt (and one level deeper
-	# for nested routes like /privacy/hr).
-	@segment path_regexp segment ^(.*)/__next\.([^./]+)\.__PAGE__\.txt$
-	rewrite @segment {re.segment.1}/__next.{re.segment.2}/__PAGE__.txt
-	@segment2 path_regexp segment2 ^(.*)/__next\.([^./]+)\.([^./]+)\.__PAGE__\.txt$
-	rewrite @segment2 {re.segment2.1}/__next.{re.segment2.2}/{re.segment2.3}/__PAGE__.txt
-
 	# Clean URLs: resolve Next export's per-route .html files, else a real 404
 	# (handle_errors below serves Next's exported 404 page with that status).
 	try_files {path} {path}.html {path}/index.html =404
