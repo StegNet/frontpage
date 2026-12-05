@@ -8,10 +8,18 @@ import {
   captureRouterTransitionStart,
   sentrySink,
 } from '@/lib/monitoring';
-import { defaultChoices, readChoices } from '@/lib/privacy-choices';
+import {
+  defaultChoices,
+  onChoicesChangedElsewhere,
+  readChoices,
+} from '@/lib/privacy-choices';
 
 // Downloads Sentry only if monitoring is allowed.
-void applyChoices(readChoices() ?? defaultChoices);
+const applyStored = () => void applyChoices(readChoices() ?? defaultChoices);
+applyStored();
+// A choice made in another tab applies here too, so a withdrawal stops
+// Sentry in every open tab, not just the one where it was made.
+onChoicesChangedElsewhere(applyStored);
 
 export const onRouterTransitionStart = captureRouterTransitionStart;
 
