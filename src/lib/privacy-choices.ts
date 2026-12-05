@@ -72,6 +72,15 @@ export function subscribeChoices(onChange: () => void) {
   };
 }
 
+/** Calls back when the choices change in another tab (or storage is cleared). */
+export function onChoicesChangedElsewhere(onChange: () => void) {
+  const listener = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) onChange();
+  };
+  window.addEventListener('storage', listener);
+  return () => window.removeEventListener('storage', listener);
+}
+
 export function openPrivacySettings() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
