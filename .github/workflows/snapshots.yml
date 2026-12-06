@@ -32,7 +32,7 @@ jobs:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           # Screenshot the PR head, not GitHub's synthetic merge commit, so the
           # sha Sentry records matches the one on the PR.
@@ -68,7 +68,7 @@ jobs:
 
       - name: Upload snapshots as workflow artifact
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: snapshots-${{ github.event.pull_request.head.sha || github.sha }}
           path: snapshots/out
