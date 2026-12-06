@@ -2,7 +2,7 @@
 
 ARG BUN_IMAGE=oven/bun:1.2.23
 FROM ${BUN_IMAGE} AS bun
-FROM node:24-slim AS deps
+FROM node:26-slim AS deps
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /usr/src/app
 # ca-certificates: sentry-cli needs them to reach the Sentry API over HTTPS at build
