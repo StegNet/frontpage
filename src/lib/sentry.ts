@@ -10,7 +10,6 @@ import {
   captureException,
   captureMessage,
   captureRouterTransitionStart,
-  close,
   getActiveSpan,
   getClient,
   getIsolationScope,
@@ -42,9 +41,17 @@ function isRunning() {
   return client != null && client.getOptions().enabled !== false;
 }
 
-/** Starts Sentry, then reports what went wrong while it was downloading. */
+/**
+ * Starts Sentry, or switches it back on after stop(), then reports what went
+ * wrong while it was downloading.
+ */
 export function start(held: HeldError[] = []) {
-  if (!isRunning()) {
+  const client = getClient();
+  if (client) {
+    // One client per page load, switched off and on again rather than
+    // closed: Sentry allows only one session replay per page.
+    client.getOptions().enabled = true;
+  } else {
     if (!process.env.NEXT_PUBLIC_SENTRY_DSN) {
       console.warn('No Sentry DSN detected. Telemetry may fail.');
     }
@@ -89,9 +96,15 @@ export function start(held: HeldError[] = []) {
   }
 }
 
-export async function stop() {
-  await stopReplay();
-  if (isRunning()) await close();
+/**
+ * Consent withdrawn: from this moment nothing is collected or sent. The
+ * client stays, switched off (as close() would leave it), so start() can
+ * switch it on again.
+ */
+export function stop() {
+  const client = getClient();
+  if (client) client.getOptions().enabled = false;
+  stopReplay();
 }
 
 function getReplay() {
@@ -100,31 +113,44 @@ function getReplay() {
   >('Replay');
 }
 
-export async function stopReplay() {
-  await getReplay()?.stop();
+export function stopReplay() {
+  // flush: false drops the segment not yet sent, so nothing leaves the
+  // browser after a no. Replay is the one part of Sentry that sends without
+  // checking `enabled`.
+  void getReplay()?.stop({ flush: false });
 }
 
-export async function startReplay(stillWanted: () => boolean) {
+// Set while the replay code downloads, so only one Replay is ever created.
+let replayLoading = false;
+
+export function startReplay(stillWanted: () => boolean) {
   const replay = getReplay();
   if (replay) {
     // Added earlier and stopped since: start a fresh recording.
-    replay.start();
+    if (!replay.getRecordingMode()) replay.start();
     return;
   }
-  // A chunk of its own: only visitors who agree to replays download it.
-  const { replayIntegration } = await import('@/lib/sentry-replay');
-  if (!stillWanted()) return;
-  try {
-    addIntegration(
-      // Masked and blocked in the browser, before anything is sent.
-      replayIntegration({
-        maskAllText: true,
-        maskAllInputs: true,
-        blockAllMedia: true,
-      }),
-    );
-  } catch (error) {
-    // Sentry allows one replay per page load (e.g. after a restart).
-    console.warn('Session replay could not start.', error);
-  }
+  if (replayLoading) return;
+  replayLoading = true;
+  // A chunk of its own: only visitors who agree to replays download it. Not
+  // awaited, so a withdrawal never waits for this download.
+  import('@/lib/sentry-replay')
+    .then(({ replayIntegration }) => {
+      // The visitor may have changed their mind while it downloaded.
+      if (!stillWanted() || !isRunning() || getReplay()) return;
+      addIntegration(
+        // Masked and blocked in the browser, before anything is sent.
+        replayIntegration({
+          maskAllText: true,
+          maskAllInputs: true,
+          blockAllMedia: true,
+        }),
+      );
+    })
+    .catch((error: unknown) => {
+      console.warn('Session replay could not start.', error);
+    })
+    .finally(() => {
+      replayLoading = false;
+    });
 }
