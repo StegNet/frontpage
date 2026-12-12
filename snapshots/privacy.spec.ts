@@ -130,7 +130,100 @@ test.describe('privacy choices banner', () => {
     await page.reload();
     await expect(banner(page)).toBeVisible();
   });
+
+  test('closing privacy settings discards unsaved changes', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await banner(page).getByRole('button', { name: 'Reject all' }).click();
+    const saved = await stored(page);
+    const settings = page.getByRole('button', { name: 'Privacy settings' });
+    const monitoring = banner(page).getByRole('checkbox', {
+      name: 'Error and performance monitoring',
+    });
+    await settings.click();
+    await monitoring.check();
+    await banner(page)
+      .getByRole('button', { name: 'Close privacy choices' })
+      .click();
+
+    await expect(banner(page)).toBeHidden();
+    expect(await stored(page)).toEqual(saved);
+    await settings.click();
+    await expect(monitoring).not.toBeChecked();
+    await expect(
+      banner(page).getByRole('checkbox', { name: 'Session replay' }),
+    ).toBeDisabled();
+  });
+
+  test('withdrawal clears the replay session in another open tab', async ({
+    context,
+    page,
+  }) => {
+    // Keep this test local even when the export has a Sentry DSN configured.
+    await context.route('https://**/*', (route) => route.abort());
+    await page.goto('/contact');
+    await banner(page).getByRole('button', { name: 'Allow all' }).click();
+
+    const other = await context.newPage();
+    await other.goto('/contact');
+    const otherSettings = other.getByRole('button', {
+      name: 'Privacy settings',
+    });
+    const otherMonitoring = banner(other).getByRole('checkbox', {
+      name: 'Error and performance monitoring',
+    });
+    await otherSettings.click();
+    await expect(otherMonitoring).toBeChecked();
+    await banner(other)
+      .getByRole('button', { name: 'Close privacy choices' })
+      .click();
+
+    // Seed a session marker so the test does not need a live replay transport.
+    const replayKey = 'sentryReplaySession';
+    await other.evaluate(
+      (key) => sessionStorage.setItem(key, 'active'),
+      replayKey,
+    );
+
+    await page.getByRole('button', { name: 'Privacy settings' }).click();
+    await banner(page)
+      .getByRole('checkbox', { name: 'Error and performance monitoring' })
+      .uncheck();
+    await banner(page).getByRole('button', { name: 'Save choices' }).click();
+
+    await expect
+      .poll(() =>
+        other.evaluate((key) => sessionStorage.getItem(key), replayKey),
+      )
+      .toBeNull();
+    await otherSettings.click();
+    await expect(otherMonitoring).not.toBeChecked();
+    await expect(
+      banner(other).getByRole('checkbox', { name: 'Session replay' }),
+    ).toBeDisabled();
+  });
 });
+
+for (const path of ['/privacy', '/privacy/hr']) {
+  test(`${path} declares its own canonical URL and both language alternatives`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `${org.url}${path}`,
+    );
+    for (const [language, alternate] of Object.entries({
+      en: '/privacy',
+      hr: '/privacy/hr',
+    })) {
+      await expect(
+        page.locator(`head link[rel="alternate"][hreflang="${language}"]`),
+      ).toHaveAttribute('href', `${org.url}${alternate}`);
+    }
+  });
+}
 
 test('privacy policy names the controller and the DPO', async ({ page }) => {
   await page.goto('/privacy');
