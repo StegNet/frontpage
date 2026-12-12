@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PrivacySettingsButton } from '@/components/privacy-settings-button';
 import { formattedAddress, navLinks, org } from '@/lib/org';
 
 const version = process.env.NEXT_PUBLIC_APP_VERSION || 'dev';
@@ -9,8 +10,11 @@ const hasRealCommit = commit !== 'local';
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border px-6 py-8 text-center text-xs text-muted-foreground">
-      <nav aria-label="Footer" className="mb-4 flex justify-center gap-2">
-        {navLinks.map((link) => (
+      <nav
+        aria-label="Footer"
+        className="mb-4 flex flex-wrap justify-center gap-x-2 gap-y-1"
+      >
+        {[...navLinks, { href: '/privacy', label: 'Privacy' }].map((link) => (
           <Link
             key={link.href}
             href={link.href}
@@ -20,6 +24,7 @@ export function Footer() {
             {link.label}
           </Link>
         ))}
+        <PrivacySettingsButton className="inline-flex min-h-6 items-center px-1 hover:text-foreground hover:underline" />
       </nav>
 
       <address className="not-italic">
@@ -35,6 +40,15 @@ export function Footer() {
             className="text-foreground hover:underline"
           >
             {org.email}
+          </a>
+        </p>
+        <p>
+          Data protection:{' '}
+          <a
+            href={`mailto:${org.dpo.email}`}
+            className="text-foreground hover:underline"
+          >
+            {org.dpo.email}
           </a>
         </p>
         <p className="mt-2">
