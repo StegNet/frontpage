@@ -107,6 +107,29 @@ test.describe('privacy choices banner', () => {
       replay: false,
     });
   });
+
+  test('a no that cannot be saved does not keep an earlier yes', async ({
+    page,
+  }) => {
+    await page.goto('/contact');
+    await banner(page).getByRole('button', { name: 'Allow all' }).click();
+    // The browser still reads storage but refuses writes (e.g. it's full).
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('Storage is full', 'QuotaExceededError');
+      };
+    });
+    await page.getByRole('button', { name: 'Privacy settings' }).click();
+    await banner(page)
+      .getByRole('checkbox', { name: 'Error and performance monitoring' })
+      .uncheck();
+    await banner(page).getByRole('button', { name: 'Save choices' }).click();
+    await expect(banner(page)).toBeHidden();
+    // The old yes is gone, so a reload asks again instead of starting Sentry.
+    expect(await stored(page)).toBeNull();
+    await page.reload();
+    await expect(banner(page)).toBeVisible();
+  });
 });
 
 test('privacy policy names the controller and the DPO', async ({ page }) => {

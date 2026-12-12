@@ -58,6 +58,14 @@ export function saveChoices(choices: PrivacyChoices): boolean {
     );
   } catch {
     saved = false;
+    // Don't leave an earlier choice behind: a no that can't be saved must not
+    // let an older yes start Sentry again on reload or in another tab. With
+    // nothing stored, monitoring stays off and the banner asks again.
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage blocked: nothing was stored either.
+    }
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
   return saved;
