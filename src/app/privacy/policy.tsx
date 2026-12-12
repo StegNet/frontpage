@@ -82,14 +82,12 @@ export function PrivacyPolicy({ text }: { text: PolicyText }) {
         </nav>
 
         {text.sections.map((s, i) => (
-          <section
-            key={s.id}
-            aria-labelledby={s.id}
-            className="mt-12 scroll-mt-24"
-          >
+          <section key={s.id} aria-labelledby={s.id} className="mt-12">
+            {/* The contents links target the heading, so it carries the room
+                for the fixed nav. */}
             <h2
               id={s.id}
-              className="text-xl font-semibold tracking-tight sm:text-2xl"
+              className="scroll-mt-24 text-xl font-semibold tracking-tight sm:text-2xl"
             >
               {i + 1}. {s.title}
             </h2>

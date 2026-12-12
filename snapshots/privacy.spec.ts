@@ -140,6 +140,31 @@ test('privacy policy names the controller and the DPO', async ({ page }) => {
   ).toHaveAttribute('href', '/privacy/hr');
 });
 
+test.describe('contents links', () => {
+  // Jump at once instead of scrolling smoothly, so the end position is known.
+  test.use({ reducedMotion: 'reduce' });
+
+  test('keep the heading clear of the fixed nav', async ({ page }) => {
+    await page.goto('/privacy');
+    const link = page
+      .getByRole('navigation', { name: 'Contents' })
+      .getByRole('link')
+      .nth(6);
+    const id = (await link.getAttribute('href'))!.slice(1);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    const navBottom = await page
+      .getByRole('navigation', { name: 'Main' })
+      .evaluate((nav) => nav.getBoundingClientRect().bottom);
+    const headingTop = await page
+      .locator(`[id="${id}"]`)
+      .evaluate((heading) => heading.getBoundingClientRect().top);
+    // Near the top of the window, but below the nav, not under it.
+    expect(headingTop).toBeGreaterThanOrEqual(navBottom);
+    expect(headingTop).toBeLessThan(200);
+  });
+});
+
 test('Croatian privacy policy matches the English one', async ({ page }) => {
   await page.goto('/privacy/hr');
   const article = page.getByRole('main').locator('article');
