@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
+  ArrowRight,
   ArrowUpRight,
   ExternalLink,
   FileText,
   Handshake,
+  LockKeyhole,
   Mail,
   MapPin,
   Send,
@@ -256,6 +259,70 @@ export default function Contact() {
           No email app set up? Copy the address above and write to us from your
           webmail.
         </p>
+      </section>
+
+      <Separator className="my-16 max-w-xs" />
+
+      {/* Data protection */}
+      <section aria-labelledby="data-protection" className="w-full max-w-4xl">
+        <div className="reveal text-center">
+          <h2
+            id="data-protection"
+            className="text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            Data protection
+          </h2>
+          <p className="mx-auto mt-2 max-w-xl text-balance text-sm text-muted-foreground sm:text-base">
+            For anything about your personal data, write to our Data Protection
+            Officer.
+          </p>
+        </div>
+
+        <Card className="reveal mx-auto mt-8 max-w-xl overflow-visible">
+          <CardHeader>
+            <IconTile icon={LockKeyhole} />
+            <CardTitle className="text-lg">{org.dpo.name}</CardTitle>
+            <CardDescription>Data Protection Officer</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center gap-1">
+              <a
+                href={`mailto:${org.dpo.email}`}
+                className="truncate text-base font-semibold tracking-tight hover:underline sm:text-lg"
+              >
+                {org.dpo.email}
+              </a>
+              <CopyButton value={org.dpo.email} label="data protection email" />
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a
+                href={mailto(
+                  emailTemplates.dataProtection.subject,
+                  emailTemplates.dataProtection.body,
+                  org.dpo.email,
+                )}
+                className={cn(
+                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  'px-3',
+                )}
+              >
+                <Send aria-hidden data-icon="inline-start" />
+                Write to the DPO
+              </a>
+              <Link
+                href="/privacy"
+                className="inline-flex items-center gap-1 self-start py-1 text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground sm:self-auto"
+              >
+                Privacy policy
+                <ArrowRight aria-hidden className="size-4" />
+              </Link>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              You can also write to our registered office, marked &ldquo;For the
+              Data Protection Officer&rdquo;.
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       <Separator className="my-16 max-w-xs" />

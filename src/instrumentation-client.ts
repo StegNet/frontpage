@@ -1,76 +1,33 @@
-// This file configures the initialization of Sentry on the client.
-// The added config here will be used whenever a users loads a page in their browser.
-// https://docs.sentry.io/platforms/javascript/guides/nextjs/
+// Runs in the browser before the page becomes interactive.
+// Sentry follows the visitor's privacy choices: see src/lib/monitoring.ts.
 
-import * as Sentry from '@sentry/nextjs';
-import { configure, getConsoleSink, withFilter } from '@logtape/logtape';
-import { getSentrySink } from '@logtape/sentry';
+import { configureSync, getConsoleSink, withFilter } from '@logtape/logtape';
+import { isDevelopment } from '@/lib/environment';
+import {
+  applyChoices,
+  captureRouterTransitionStart,
+  sentrySink,
+} from '@/lib/monitoring';
+import {
+  defaultChoices,
+  onChoicesChangedElsewhere,
+  readChoices,
+} from '@/lib/privacy-choices';
 
-// Derive the Sentry environment at runtime from the browser hostname, since a
-// single static build serves both staging and production.
-const host = typeof window !== 'undefined' ? window.location.hostname : '';
-const environment = host.includes('staging')
-  ? 'staging'
-  : host === 'localhost' || host.startsWith('127.') || host === ''
-    ? 'development'
-    : 'production';
+// Downloads Sentry only if monitoring is allowed.
+const applyStored = () => void applyChoices(readChoices() ?? defaultChoices);
+applyStored();
+// A choice made in another tab applies here too, so a withdrawal stops
+// Sentry in every open tab, not just the one where it was made.
+onChoicesChangedElsewhere(applyStored);
 
-const isDevelopment =
-  process.env.NODE_ENV === 'development' || environment === 'development';
+export const onRouterTransitionStart = captureRouterTransitionStart;
 
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
-  console.log('Instrumenting client-sided Sentry...');
-} else {
-  console.warn('No Sentry DSN detected. Telemetry may fail.');
-}
-
-Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  release: process.env.NEXT_PUBLIC_SENTRY_RELEASE
-    ? `frontpage@${process.env.NEXT_PUBLIC_SENTRY_RELEASE.replace(/^v/, '')}`
-    : undefined,
-  environment,
-
-  // Add optional integrations for additional features
-  integrations: [
-    Sentry.replayIntegration(),
-    Sentry.browserTracingIntegration(),
-    Sentry.browserProfilingIntegration(),
-  ],
-  tracePropagationTargets: [
-    'localhost',
-    /^\/api/,
-    /^https:\/\/stegnet\.com\/api/,
-  ],
-
-  // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: process.env.NODE_ENV === 'production' ? 1.0 : 1.0,
-  profileSessionSampleRate: process.env.NODE_ENV === 'production' ? 1.0 : 1.0,
-
-  // Define how likely Replay events are sampled.
-  // This sets the sample rate to be 10%. You may want this to be 100% while
-  // in development and sample at a lower rate in production
-  replaysSessionSampleRate: 1.0,
-
-  // Define how likely Replay events are sampled when an error occurs.
-  replaysOnErrorSampleRate: 1.0,
-
-  dataCollection: {
-    // To disable sending user data and HTTP bodies, uncomment the lines below. For more info visit:
-    // https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/options/#dataCollection
-    // userInfo: false,
-    // httpBodies: [],
-  },
-});
-
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
-
-console.log('Client-sided Sentry instrumented!');
-
-await configure({
+configureSync({
   sinks: {
     console: withFilter(getConsoleSink(), isDevelopment ? 'debug' : 'info'),
-    sentry: withFilter(getSentrySink({ sentry: Sentry }), 'info'),
+    // Only problems go to Sentry, not a log line for every page view.
+    sentry: withFilter(sentrySink, 'warning'),
   },
   loggers: [
     {

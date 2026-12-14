@@ -25,9 +25,17 @@ jobs:
 
       - name: Resolve version and image tags
         id: meta
-        run: |
+        # Passed via env, not ${{ }} in the script: a crafted tag name could
+        # otherwise run shell commands in this job.
+        env:
           # On manual dispatch the ref is a branch, so take the tag from input.
-          tag="${{ inputs.tag || github.ref_name }}"
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          tag="$TAG"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag must look like v1.2.3, got: $tag"
+            exit 1
+          fi
           version="${tag#v}"
           repo_lc="${GITHUB_REPOSITORY,,}"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -91,7 +99,8 @@ jobs:
       DEPLOY_ENV: production
     steps:
       - name: Record Sentry deploy
-        run: npx @sentry/cli deploys new -e "$DEPLOY_ENV"
+        # Pinned: this step holds the Sentry token.
+        run: npx @sentry/cli@3.7.0 deploys new -e "$DEPLOY_ENV"
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_ORG: stegnet
