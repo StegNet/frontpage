@@ -1,21 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BadgeCheck,
-  BookOpen,
-  Briefcase,
-  GraduationCap,
-  Hammer,
-  HeartHandshake,
-  Lightbulb,
-  Mail,
-  MapPin,
-  Share2,
-  Users,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { buttonClasses } from '@/components/ui/button';
@@ -29,8 +15,11 @@ import {
 import { IconTile } from '@/components/ui/icon-tile';
 import { CopyButton } from '@/components/copy-button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
-import { emailTemplates, mailto } from '@/lib/mailto';
-import { formattedAddress, leadership, org, team } from '@/lib/org';
+import { audiences, facts, sections, steps } from '@/content/about';
+import { emailTemplates } from '@/content/emails';
+import { mailto } from '@/lib/mailto';
+import { formattedAddress, org } from '@/content/organisation';
+import { leadership, team, type Person } from '@/content/people';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -46,75 +35,6 @@ const membershipLink = mailto(
   emailTemplates.membership.subject,
   emailTemplates.membership.body,
 );
-
-// Jump links target the <section>s, not their headings: sections carry
-// scroll-mt-24 (room for the fixed nav) and aren't shifted by `reveal`.
-const sections = [
-  { id: 'mission', label: 'Mission' },
-  { id: 'audience', label: "Who it's for" },
-  { id: 'leadership', label: 'Leadership' },
-  { id: 'team', label: 'Team' },
-  { id: 'details', label: 'Official details' },
-] as const;
-
-const facts: { icon: LucideIcon; title: string; text: string }[] = [
-  {
-    icon: HeartHandshake,
-    title: 'Non-profit',
-    text: 'We operate on a non-profit basis.',
-  },
-  {
-    icon: Users,
-    title: 'Volunteer-run',
-    text: 'The association is run by volunteers.',
-  },
-  {
-    icon: MapPin,
-    title: 'Based in Istria',
-    text: `Registered office in ${org.address.city}, ${org.address.country}.`,
-  },
-  {
-    icon: BadgeCheck,
-    title: 'Officially registered',
-    text: 'Listed in the Croatian Register of Associations.',
-  },
-];
-
-const steps: { icon: LucideIcon; title: string; text: string }[] = [
-  {
-    icon: BookOpen,
-    title: 'Learn',
-    text: 'Explore IT, computing and digital technologies alongside people who share your curiosity.',
-  },
-  {
-    icon: Hammer,
-    title: 'Build',
-    text: 'Turn ideas into working projects and grow an innovative, entrepreneurial mindset.',
-  },
-  {
-    icon: Share2,
-    title: 'Share',
-    text: 'Pass what you know on, so the whole community grows with it.',
-  },
-];
-
-const audiences: { icon: LucideIcon; title: string; text: string }[] = [
-  {
-    icon: GraduationCap,
-    title: 'Students',
-    text: 'Go beyond the classroom and learn together with others.',
-  },
-  {
-    icon: Lightbulb,
-    title: 'Hobbyists',
-    text: 'Tinker, experiment and meet people who enjoy it as much as you do.',
-  },
-  {
-    icon: Briefcase,
-    title: 'Professionals',
-    text: 'Share your experience and help others take their next step.',
-  },
-];
 
 const officialDetails = [
   { label: 'Legal name', value: org.legalName, mono: false },
@@ -154,8 +74,6 @@ function SectionHeading({
     </div>
   );
 }
-
-type Person = (typeof leadership)[number] | (typeof team)[number];
 
 // Two wide cards per row (four narrow ones in a row looked cramped). A lone
 // last card is centred, so odd counts stay balanced.

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PrivacyPolicy } from '../policy';
-import { hr } from '../text-hr';
+import { hr } from '@/content/privacy/hr';
 
 export const metadata: Metadata = {
   title: 'Politika privatnosti — StegNet',

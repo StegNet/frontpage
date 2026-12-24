@@ -1,4 +1,4 @@
-import { formattedAddress, org } from '@/lib/org';
+import { formattedAddress, org } from '@/content/organisation';
 import { effective, policyVersion, type PolicyText } from './policy';
 import {
   Box,
@@ -9,7 +9,7 @@ import {
   Mail,
   Strong,
   Table,
-} from './parts';
+} from '@/components/privacy/policy-parts';
 
 const date = effective.en;
 

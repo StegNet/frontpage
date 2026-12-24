@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { emailTemplates } from '../src/lib/mailto';
-import { formattedAddress, leadership, org, team } from '../src/lib/org';
+import { emailTemplates } from '../src/content/emails';
+import { formattedAddress, org } from '../src/content/organisation';
+import { leadership, team } from '../src/content/people';
 
 test('page has a clear outline of headings', async ({ page }) => {
   await page.goto('/about');

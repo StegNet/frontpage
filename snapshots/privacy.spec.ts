@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { org } from '../src/lib/org';
+import { org } from '../src/content/organisation';
 
 const stored = async (page: Page) => {
   const raw = await page.evaluate(() =>

@@ -1,4 +1,4 @@
-import { org } from '@/lib/org';
+import { org } from '@/content/organisation';
 import { effective, policyVersion, type PolicyText } from './policy';
 import {
   Box,
@@ -9,14 +9,14 @@ import {
   Mail,
   Strong,
   Table,
-} from './parts';
+} from '@/components/privacy/policy-parts';
 
 const date = effective.hr;
 const a = org.address;
 // formattedAddress ends in "Croatia"; the Croatian text names the country in Croatian.
 const address = `${a.street}, ${a.postalCode} ${a.city}, ${a.region}, Hrvatska`;
 
-// Keep in step with text-en.tsx: same sections, same facts.
+// Keep in step with en.tsx: same sections, same facts.
 export const hr: PolicyText = {
   lang: 'hr',
   badge: 'Privatnost',

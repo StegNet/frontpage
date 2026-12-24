@@ -3,8 +3,11 @@ import type { ReactNode } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { buttonClasses } from '@/components/ui/button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
-import { emailTemplates, mailto } from '@/lib/mailto';
-import { leadership, org, team } from '@/lib/org';
+import { emailTemplates } from '@/content/emails';
+import { ways, whatWeDo } from '@/content/home';
+import { mailto } from '@/lib/mailto';
+import { org } from '@/content/organisation';
+import { leadership, team, type Person } from '@/content/people';
 import { cn } from '@/lib/utils';
 
 const membershipLink = mailto(
@@ -14,8 +17,6 @@ const membershipLink = mailto(
 
 const textLink =
   'font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground';
-
-type Person = (typeof leadership)[number] | (typeof team)[number];
 
 // Representatives and the wider team are listed apart, like on the about page.
 function PeopleGroup({
@@ -59,46 +60,6 @@ function PeopleGroup({
     </section>
   );
 }
-
-const whatWeDo = [
-  {
-    title: 'Learn together',
-    text: 'Explore IT, computing and digital technologies with people who share your curiosity.',
-  },
-  {
-    title: 'Build real projects',
-    text: 'Turn ideas into working projects and grow an entrepreneurial mindset.',
-  },
-  {
-    title: 'Share what you know',
-    text: 'Pass your knowledge on, so the whole community grows with it.',
-  },
-  {
-    title: 'Open to everyone',
-    text: 'Students, hobbyists and professionals, whether you are just starting out or have years of experience.',
-  },
-];
-
-const ways = [
-  {
-    title: 'Become a member',
-    text: 'Join the association and learn, build and share alongside others.',
-    href: membershipLink,
-  },
-  {
-    title: 'Propose a collaboration',
-    text: 'Have an idea for a project, event or partnership? Tell us about it.',
-    href: mailto(
-      emailTemplates.collaboration.subject,
-      emailTemplates.collaboration.body,
-    ),
-  },
-  {
-    title: 'Report a security issue',
-    text: 'Found something wrong on our systems? Let us know privately.',
-    href: mailto(emailTemplates.security.subject, emailTemplates.security.body),
-  },
-];
 
 function Section({
   id,
@@ -184,7 +145,10 @@ export default function Home() {
           <ul className="mt-6 grid list-none gap-x-12 gap-y-6 md:grid-cols-3">
             {ways.map((way) => (
               <li key={way.title}>
-                <a href={way.href} className={textLink}>
+                <a
+                  href={mailto(way.email.subject, way.email.body)}
+                  className={textLink}
+                >
                   {way.title}
                 </a>
                 <p className="mt-1 text-muted-foreground">{way.text}</p>
