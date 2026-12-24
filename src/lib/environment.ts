@@ -7,6 +7,3 @@ export const environment = host.includes('staging')
   : host === 'localhost' || host.startsWith('127.') || host === ''
     ? 'development'
     : 'production';
-
-export const isDevelopment =
-  process.env.NODE_ENV === 'development' || environment === 'development';
