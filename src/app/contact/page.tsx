@@ -9,7 +9,6 @@ import {
   MapPin,
   Send,
 } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { buttonClasses } from '@/components/ui/button';
 import {
   Card,
@@ -19,8 +18,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { IconTile } from '@/components/ui/icon-tile';
-import { CopyButton } from '@/components/copy-button';
-import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { CopyButton } from '@/components/ui/copy-button';
+import { Glow } from '@/components/layout/glow';
+import { PageHero } from '@/components/layout/page-hero';
+import { RevealOnScroll } from '@/components/layout/reveal-on-scroll';
+import { SectionHeading } from '@/components/layout/section-heading';
 import { topics } from '@/content/contact';
 import { emailTemplates } from '@/content/emails';
 import { mailto } from '@/lib/mailto';
@@ -48,22 +50,15 @@ export default function Contact() {
   return (
     <main className="relative flex flex-1 flex-col items-center overflow-hidden px-6 py-24">
       <RevealOnScroll />
-      <div
-        aria-hidden
-        className="animate-glow pointer-events-none absolute left-1/2 top-1/3 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-amber-500/20 via-fuchsia-500/10 to-transparent blur-3xl"
-      />
+      <Glow className="top-1/3 left-1/2 size-[40rem]" />
 
       {/* Header */}
-      <div className="flex flex-col items-center text-center">
-        <Badge className="mb-6 text-muted-foreground enter">Get in touch</Badge>
-        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl enter enter-delay-75">
-          Contact us
-        </h1>
+      <PageHero badge="Get in touch" title="Contact us">
         <p className="mt-4 max-w-xl text-balance text-base text-muted-foreground sm:text-lg enter enter-delay-150">
           Questions about the association, membership or collaboration? Email is
           the best way to reach us — we read every message.
         </p>
-      </div>
+      </PageHero>
 
       {/* Primary channels */}
       <section
@@ -143,18 +138,10 @@ export default function Contact() {
 
       {/* Topic shortcuts */}
       <section aria-labelledby="topics" className="w-full max-w-4xl">
-        <div className="reveal text-center">
-          <h2
-            id="topics"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            What&apos;s it about?
-          </h2>
-          <p className="mx-auto mt-2 max-w-xl text-balance text-sm text-muted-foreground sm:text-base">
-            Pick a topic and your email app opens with a ready-made subject and
-            outline, so your message reaches the right hands faster.
-          </p>
-        </div>
+        <SectionHeading id="topics" title="What's it about?">
+          Pick a topic and your email app opens with a ready-made subject and
+          outline, so your message reaches the right hands faster.
+        </SectionHeading>
 
         <ul className="mt-8 grid list-none gap-4 sm:grid-cols-2">
           {topics.map((topic, i) => (
@@ -198,18 +185,10 @@ export default function Contact() {
 
       {/* Data protection */}
       <section aria-labelledby="data-protection" className="w-full max-w-4xl">
-        <div className="reveal text-center">
-          <h2
-            id="data-protection"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Data protection
-          </h2>
-          <p className="mx-auto mt-2 max-w-xl text-balance text-sm text-muted-foreground sm:text-base">
-            For anything about your personal data, write to our Data Protection
-            Officer.
-          </p>
-        </div>
+        <SectionHeading id="data-protection" title="Data protection">
+          For anything about your personal data, write to our Data Protection
+          Officer.
+        </SectionHeading>
 
         <Card className="reveal mx-auto mt-8 max-w-xl overflow-visible">
           <CardHeader>
@@ -244,7 +223,7 @@ export default function Contact() {
               </a>
               <Link
                 href="/privacy"
-                className="inline-flex items-center gap-1 self-start py-1 text-sm font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground sm:self-auto"
+                className="inline-flex items-center gap-1 self-start py-1 text-sm link sm:self-auto"
               >
                 Privacy policy
                 <ArrowRight aria-hidden className="size-4" />
@@ -262,17 +241,9 @@ export default function Contact() {
 
       {/* Official details */}
       <section aria-labelledby="details" className="w-full max-w-4xl">
-        <div className="reveal text-center">
-          <h2
-            id="details"
-            className="text-2xl font-semibold tracking-tight sm:text-3xl"
-          >
-            Official details
-          </h2>
-          <p className="mx-auto mt-2 max-w-xl text-balance text-sm text-muted-foreground sm:text-base">
-            For invoices, donations and official correspondence.
-          </p>
-        </div>
+        <SectionHeading id="details" title="Official details">
+          For invoices, donations and official correspondence.
+        </SectionHeading>
 
         {/* overflow-visible: CopyButton's error message drops below the last row. */}
         <Card className="reveal mx-auto mt-8 max-w-xl overflow-visible py-0">

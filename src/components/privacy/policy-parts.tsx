@@ -3,8 +3,7 @@ import { cn } from '@/lib/utils';
 
 // Building blocks shared by the English and Croatian privacy policy.
 
-export const linkClass =
-  'font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground';
+export const linkClass = 'link text-foreground';
 
 export function Mail({ to }: { to: string }) {
   return (
