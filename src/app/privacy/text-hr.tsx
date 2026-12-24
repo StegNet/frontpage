@@ -37,22 +37,29 @@ export const hr: PolicyText = {
           </p>
           <Facts
             rows={[
-              ['Sjedište', address],
-              ['OIB', <span className="font-mono">{org.oib}</span>],
-              [
-                'Registarski broj',
-                <>
-                  <span className="font-mono">{org.registryNumber}</span>{' '}
-                  (Registar udruga Republike Hrvatske)
-                </>,
-              ],
-              ['Opći kontakt', <Mail to={org.policyEmail} />],
-              [
-                'Službenik za zaštitu podataka',
-                <>
-                  {org.dpo.name}, <Mail to={org.dpo.policyEmail} />
-                </>,
-              ],
+              { label: 'Sjedište', value: address },
+              {
+                label: 'OIB',
+                value: <span className="font-mono">{org.oib}</span>,
+              },
+              {
+                label: 'Registarski broj',
+                value: (
+                  <>
+                    <span className="font-mono">{org.registryNumber}</span>{' '}
+                    (Registar udruga Republike Hrvatske)
+                  </>
+                ),
+              },
+              { label: 'Opći kontakt', value: <Mail to={org.policyEmail} /> },
+              {
+                label: 'Službenik za zaštitu podataka',
+                value: (
+                  <>
+                    {org.dpo.name}, <Mail to={org.dpo.policyEmail} />
+                  </>
+                ),
+              },
             ]}
           />
           <p>

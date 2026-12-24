@@ -33,22 +33,32 @@ export const en: PolicyText = {
           </p>
           <Facts
             rows={[
-              ['Registered office', formattedAddress],
-              ['OIB', <span className="font-mono">{org.oib}</span>],
-              [
-                'Registry number',
-                <>
-                  <span className="font-mono">{org.registryNumber}</span>{' '}
-                  (Register of Associations of the Republic of Croatia)
-                </>,
-              ],
-              ['General contact', <Mail to={org.policyEmail} />],
-              [
-                'Data Protection Officer',
-                <>
-                  {org.dpo.name}, <Mail to={org.dpo.policyEmail} />
-                </>,
-              ],
+              { label: 'Registered office', value: formattedAddress },
+              {
+                label: 'OIB',
+                value: <span className="font-mono">{org.oib}</span>,
+              },
+              {
+                label: 'Registry number',
+                value: (
+                  <>
+                    <span className="font-mono">{org.registryNumber}</span>{' '}
+                    (Register of Associations of the Republic of Croatia)
+                  </>
+                ),
+              },
+              {
+                label: 'General contact',
+                value: <Mail to={org.policyEmail} />,
+              },
+              {
+                label: 'Data Protection Officer',
+                value: (
+                  <>
+                    {org.dpo.name}, <Mail to={org.dpo.policyEmail} />
+                  </>
+                ),
+              },
             ]}
           />
           <p>
