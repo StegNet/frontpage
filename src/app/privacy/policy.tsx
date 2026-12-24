@@ -1,8 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-import { enter } from '@/lib/motion';
-import { cn } from '@/lib/utils';
 
 // Bump both when the policy changes; the date is shown at the top and bottom.
 // A change to what needs consent also needs a new VERSION in privacy-choices.
@@ -26,31 +24,16 @@ export function PrivacyPolicy({ text }: { text: PolicyText }) {
       {/* lang marks the Croatian text for screen readers and translators. */}
       <article lang={text.lang} className="w-full max-w-3xl">
         <header className="text-center">
-          <Badge
-            variant="outline"
-            className={cn('mb-6 text-muted-foreground', enter)}
-          >
+          <Badge className="mb-6 text-muted-foreground enter">
             {text.badge}
           </Badge>
-          <h1
-            className={cn(
-              'text-4xl font-semibold tracking-tight text-balance sm:text-5xl',
-              enter,
-              'motion-safe:delay-75',
-            )}
-          >
+          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl enter enter-delay-75">
             {text.title}
           </h1>
-          <p
-            className={cn(
-              'mt-4 text-muted-foreground',
-              enter,
-              'motion-safe:delay-150',
-            )}
-          >
+          <p className="mt-4 text-muted-foreground enter enter-delay-150">
             {text.meta}
           </p>
-          <p className={cn('mt-2 text-sm', enter, 'motion-safe:delay-150')}>
+          <p className="mt-2 text-sm enter enter-delay-150">
             <Link
               href={text.other.href}
               hrefLang={text.other.lang}

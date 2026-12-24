@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { buttonVariants } from '@/components/ui/button';
+import { buttonClasses } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -23,12 +23,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import { IconTile } from '@/components/ui/icon-tile';
 import { CopyButton } from '@/components/copy-button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
 import { emailTemplates, mailto } from '@/lib/mailto';
 import { formattedAddress, org } from '@/lib/org';
-import { enter } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -81,17 +80,6 @@ const officialDetails = [
   { label: 'Registarski broj', value: org.registryNumber, mono: true },
 ] as const;
 
-function IconTile({ icon: Icon }: { icon: LucideIcon }) {
-  return (
-    <span
-      aria-hidden
-      className="mb-3 flex size-10 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-foreground/10"
-    >
-      <Icon className="size-5" />
-    </span>
-  );
-}
-
 export default function Contact() {
   return (
     <main className="relative flex flex-1 flex-col items-center overflow-hidden px-6 py-24">
@@ -103,28 +91,11 @@ export default function Contact() {
 
       {/* Header */}
       <div className="flex flex-col items-center text-center">
-        <Badge
-          variant="outline"
-          className={cn('mb-6 text-muted-foreground', enter)}
-        >
-          Get in touch
-        </Badge>
-        <h1
-          className={cn(
-            'text-balance text-4xl font-semibold tracking-tight sm:text-5xl',
-            enter,
-            'motion-safe:delay-75',
-          )}
-        >
+        <Badge className="mb-6 text-muted-foreground enter">Get in touch</Badge>
+        <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl enter enter-delay-75">
           Contact us
         </h1>
-        <p
-          className={cn(
-            'mt-4 max-w-xl text-balance text-base text-muted-foreground sm:text-lg',
-            enter,
-            'motion-safe:delay-150',
-          )}
-        >
+        <p className="mt-4 max-w-xl text-balance text-base text-muted-foreground sm:text-lg enter enter-delay-150">
           Questions about the association, membership or collaboration? Email is
           the best way to reach us — we read every message.
         </p>
@@ -136,11 +107,11 @@ export default function Contact() {
         className="mt-12 grid w-full max-w-4xl gap-4 md:grid-cols-5"
       >
         <Card
-          className={cn('md:col-span-3', enter)}
+          className="md:col-span-3 enter"
           style={{ animationDelay: '250ms' }}
         >
           <CardHeader>
-            <IconTile icon={Mail} />
+            <IconTile icon={Mail} className="mb-3" />
             <CardTitle className="text-lg">Email</CardTitle>
             <CardDescription>
               The fastest way to reach the association.
@@ -158,7 +129,7 @@ export default function Contact() {
             </div>
             <a
               href={`mailto:${org.email}`}
-              className={cn(buttonVariants({ size: 'lg' }), 'px-3')}
+              className={cn(buttonClasses({ size: 'lg' }), 'px-3')}
             >
               <Send aria-hidden data-icon="inline-start" />
               Write to us
@@ -167,11 +138,11 @@ export default function Contact() {
         </Card>
 
         <Card
-          className={cn('md:col-span-2', enter)}
+          className="md:col-span-2 enter"
           style={{ animationDelay: '350ms' }}
         >
           <CardHeader>
-            <IconTile icon={MapPin} />
+            <IconTile icon={MapPin} className="mb-3" />
             <CardTitle className="text-lg">Sjedište</CardTitle>
             <CardDescription>Registered office</CardDescription>
           </CardHeader>
@@ -192,7 +163,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                buttonVariants({ variant: 'outline', size: 'lg' }),
+                buttonClasses({ variant: 'outline', size: 'lg' }),
                 'px-3',
               )}
             >
@@ -204,7 +175,7 @@ export default function Contact() {
         </Card>
       </section>
 
-      <Separator className="my-16 max-w-xs" />
+      <hr className="my-16 h-px w-full max-w-xs shrink-0 border-0 bg-border" />
 
       {/* Topic shortcuts */}
       <section aria-labelledby="topics" className="w-full max-w-4xl">
@@ -234,12 +205,10 @@ export default function Contact() {
               >
                 <Card className="h-full group-hover:shadow-md group-hover:ring-foreground/20 motion-safe:transition-all motion-safe:group-hover:-translate-y-0.5">
                   <CardHeader className="grid-cols-[auto_1fr_auto] items-start gap-x-4">
-                    <span
-                      aria-hidden
-                      className="row-span-2 flex size-10 items-center justify-center rounded-lg bg-muted ring-1 ring-foreground/10 transition-colors group-hover:bg-foreground group-hover:text-background"
-                    >
-                      <topic.icon className="size-5" />
-                    </span>
+                    <IconTile
+                      icon={topic.icon}
+                      className="row-span-2 group-hover:bg-foreground group-hover:text-background"
+                    />
                     <CardTitle className="text-base">{topic.title}</CardTitle>
                     <ArrowUpRight
                       aria-hidden
@@ -261,7 +230,7 @@ export default function Contact() {
         </p>
       </section>
 
-      <Separator className="my-16 max-w-xs" />
+      <hr className="my-16 h-px w-full max-w-xs shrink-0 border-0 bg-border" />
 
       {/* Data protection */}
       <section aria-labelledby="data-protection" className="w-full max-w-4xl">
@@ -280,7 +249,7 @@ export default function Contact() {
 
         <Card className="reveal mx-auto mt-8 max-w-xl overflow-visible">
           <CardHeader>
-            <IconTile icon={LockKeyhole} />
+            <IconTile icon={LockKeyhole} className="mb-3" />
             <CardTitle className="text-lg">{org.dpo.name}</CardTitle>
             <CardDescription>Data Protection Officer</CardDescription>
           </CardHeader>
@@ -302,7 +271,7 @@ export default function Contact() {
                   org.dpo.email,
                 )}
                 className={cn(
-                  buttonVariants({ variant: 'outline', size: 'lg' }),
+                  buttonClasses({ variant: 'outline', size: 'lg' }),
                   'px-3',
                 )}
               >
@@ -325,7 +294,7 @@ export default function Contact() {
         </Card>
       </section>
 
-      <Separator className="my-16 max-w-xs" />
+      <hr className="my-16 h-px w-full max-w-xs shrink-0 border-0 bg-border" />
 
       {/* Official details */}
       <section aria-labelledby="details" className="w-full max-w-4xl">

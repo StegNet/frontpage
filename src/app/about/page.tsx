@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { buttonVariants } from '@/components/ui/button';
+import { buttonClasses } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -26,11 +26,11 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { IconTile } from '@/components/ui/icon-tile';
 import { CopyButton } from '@/components/copy-button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
 import { emailTemplates, mailto } from '@/lib/mailto';
 import { formattedAddress, leadership, org, team } from '@/lib/org';
-import { enter } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -124,26 +124,6 @@ const officialDetails = [
   { label: 'Sjedište', value: formattedAddress, mono: false },
 ] as const;
 
-function IconTile({
-  icon: Icon,
-  className,
-}: {
-  icon: LucideIcon;
-  className?: string;
-}) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        'flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground ring-1 ring-foreground/10 transition-colors',
-        className,
-      )}
-    >
-      <Icon className="size-5" />
-    </span>
-  );
-}
-
 function SectionHeading({
   id,
   eyebrow,
@@ -190,7 +170,6 @@ function PeopleList({ people }: { people: readonly Person[] }) {
         >
           <Card className="h-full justify-center hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1">
             <CardContent className="flex items-center gap-4 sm:gap-5 sm:px-6">
-              {/* No size="lg": its data-[size=lg]:size-10 would beat size-14/16. */}
               <Avatar className="size-14 ring-2 ring-amber-500/30 ring-offset-2 ring-offset-card sm:size-16">
                 <AvatarFallback className="bg-gradient-to-br from-amber-500/15 to-fuchsia-500/15 text-lg font-medium text-foreground">
                   {person.initials}
@@ -232,52 +211,23 @@ export default function About() {
 
       {/* Hero: who we are in one glance. */}
       <header className="flex max-w-3xl flex-col items-center text-center">
-        <Badge
-          variant="outline"
-          className={cn('mb-6 text-muted-foreground', enter)}
-        >
-          About us
-        </Badge>
-        <h1
-          className={cn(
-            'text-4xl font-semibold tracking-tight text-balance sm:text-5xl',
-            enter,
-            'motion-safe:delay-75',
-          )}
-        >
+        <Badge className="mb-6 text-muted-foreground enter">About us</Badge>
+        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl enter enter-delay-75">
           About StegNet
         </h1>
-        <p
-          className={cn(
-            'mt-4 max-w-2xl text-base text-balance text-muted-foreground sm:text-lg',
-            enter,
-            'motion-safe:delay-150',
-          )}
-        >
+        <p className="mt-4 max-w-2xl text-base text-balance text-muted-foreground sm:text-lg enter enter-delay-150">
           A volunteer-run, non-profit association from {org.address.city},
           Istria. We promote IT, computing and digital technologies, and help
           grow a culture of innovation and entrepreneurship in our community.
         </p>
-        <p
-          className={cn(
-            'mt-3 text-xs text-balance text-muted-foreground sm:text-sm',
-            enter,
-            'motion-safe:delay-150',
-          )}
-        >
+        <p className="mt-3 text-xs text-balance text-muted-foreground sm:text-sm enter enter-delay-150">
           {org.legalName} &middot; {org.alternateName}
         </p>
 
-        <div
-          className={cn(
-            'mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row',
-            enter,
-            'motion-safe:delay-200',
-          )}
-        >
+        <div className="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row enter enter-delay-200">
           <a
             href={membershipLink}
-            className={cn(buttonVariants({ size: 'lg' }), 'px-4')}
+            className={cn(buttonClasses({ size: 'lg' }), 'px-4')}
           >
             <Mail aria-hidden data-icon="inline-start" />
             Become a member
@@ -285,7 +235,7 @@ export default function About() {
           <Link
             href="/contact"
             className={cn(
-              buttonVariants({ variant: 'outline', size: 'lg' }),
+              buttonClasses({ variant: 'outline', size: 'lg' }),
               'px-4',
             )}
           >
@@ -294,10 +244,7 @@ export default function About() {
           </Link>
         </div>
 
-        <nav
-          aria-label="On this page"
-          className={cn('mt-8', enter, 'motion-safe:delay-300')}
-        >
+        <nav aria-label="On this page" className="mt-8 enter enter-delay-300">
           <ul className="flex list-none flex-wrap justify-center gap-2">
             {sections.map((section) => (
               <li key={section.id}>
@@ -319,7 +266,7 @@ export default function About() {
           {facts.map((fact, i) => (
             <li
               key={fact.title}
-              className={enter}
+              className="enter"
               style={{ animationDelay: `${350 + i * 75}ms` }}
             >
               <Card size="sm" className="h-full">
@@ -547,7 +494,7 @@ export default function About() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               href={membershipLink}
-              className={cn(buttonVariants({ size: 'lg' }), 'px-4')}
+              className={cn(buttonClasses({ size: 'lg' }), 'px-4')}
             >
               <Mail aria-hidden data-icon="inline-start" />
               Become a member
@@ -555,7 +502,7 @@ export default function About() {
             <Link
               href="/contact"
               className={cn(
-                buttonVariants({ variant: 'outline', size: 'lg' }),
+                buttonClasses({ variant: 'outline', size: 'lg' }),
                 'px-4',
               )}
             >

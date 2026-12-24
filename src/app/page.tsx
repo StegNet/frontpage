@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { buttonVariants } from '@/components/ui/button';
+import { buttonClasses } from '@/components/ui/button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
 import { emailTemplates, mailto } from '@/lib/mailto';
 import { leadership, org, team } from '@/lib/org';
-import { enter } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 const membershipLink = mailto(
@@ -139,45 +138,23 @@ export default function Home() {
         <section aria-labelledby="hero-title" className="pt-32 pb-16 sm:pt-40">
           <h1
             id="hero-title"
-            className={cn(
-              'max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl',
-              enter,
-              'motion-safe:delay-75',
-            )}
+            className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl enter enter-delay-75"
           >
             {org.legalName}
           </h1>
-          <p
-            className={cn(
-              'mt-4 text-lg font-medium text-muted-foreground',
-              enter,
-              'motion-safe:delay-100',
-            )}
-          >
+          <p className="mt-4 text-lg font-medium text-muted-foreground enter enter-delay-100">
             {org.alternateName}
           </p>
-          <p
-            className={cn(
-              'mt-6 max-w-2xl text-base text-pretty sm:text-lg',
-              enter,
-              'motion-safe:delay-150',
-            )}
-          >
+          <p className="mt-6 max-w-2xl text-base text-pretty sm:text-lg enter enter-delay-150">
             A non-profit association from {org.address.city},{' '}
             {org.address.country}, promoting IT, computing and digital
             technologies as well as fostering a culture of innovation and
             entrepreneurship. Run by volunteers from the community.
           </p>
-          <div
-            className={cn(
-              'mt-8 flex flex-wrap items-center gap-x-6 gap-y-3',
-              enter,
-              'motion-safe:delay-200',
-            )}
-          >
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 enter enter-delay-200">
             <a
               href={membershipLink}
-              className={cn(buttonVariants({ size: 'lg' }), 'px-4')}
+              className={cn(buttonClasses({ size: 'lg' }), 'px-4')}
             >
               Become a member
             </a>
