@@ -7,3 +7,49 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Project rules
+
+These apply to everyone working in this repository, people and AI agents alike.
+
+## Code
+
+- Page files stay under about 100 lines, components under about 150. Files in `src/content/` are exempt: they hold text and data, and the privacy policy alone is over 400 lines per language.
+- One component does one job and has a clear name.
+- If the same thing is used twice, it becomes a shared component.
+- Comments explain why, not what.
+- Use `'use client'` only when a component really needs the browser.
+- Don't add a dependency or an outside service without asking a maintainer first.
+- Changes to the privacy policy wording need the Data Protection Officer's approval before they are merged.
+
+## Where things go
+
+```text
+src/
+  app/            routes only; each page puts sections together
+  components/
+    ui/           small reusable parts: Button, Card, Badge, IconTile
+    layout/       SiteNav, Footer, ThemeToggle, Glow
+    sections/     Hero, PeopleList, OfficialDetails, ...
+    privacy/      the consent banner and the parts of the policy page
+  content/        all text and data: organisation, people, page copy, policy
+  lib/            small helpers
+```
+
+Changing a text or adding a team member should mean editing one file in `src/content/`.
+
+The code is being moved to this layout step by step, so some older files don't follow it yet. New code does.
+
+## Before opening a pull request
+
+```sh
+bun run format:check
+bun run lint
+bun run typecheck
+bun run build
+bun run snapshots
+```
+
+CI runs the same checks. After a build, `node scripts/js-size.mjs` prints how much JavaScript each page loads.
+
+Bun's version is set in two places that must match: `packageManager` in `package.json` and `BUN_IMAGE` in the `Dockerfile`. Write `bun.lock` with that version, because a lockfile from another Bun version has broken CI before.
