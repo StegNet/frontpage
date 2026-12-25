@@ -17,10 +17,8 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body>
-        {/* `NextError` is the default Next.js error page component. Its type
-        definition requires a `statusCode` prop. However, since the App Router
-        does not expose status codes for errors, we simply pass 0 to render a
-        generic error message. */}
+        {/* The App Router gives no status code here. With 0, Next's own
+            error page shows its general message. */}
         <NextError statusCode={0} />
       </body>
     </html>

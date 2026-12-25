@@ -10,7 +10,7 @@ export type PrivacyChoices = {
   replay: boolean;
 };
 
-export const STORAGE_KEY = 'privacy-choices';
+const STORAGE_KEY = 'privacy-choices';
 // Bump when the choices or their purposes change, so everyone is asked again.
 const VERSION = 2;
 export const defaultChoices: PrivacyChoices = {

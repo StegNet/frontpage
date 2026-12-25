@@ -3,7 +3,7 @@
 // monitoring, and session replay only once they allow replays. A no takes
 // effect at once, even while something is still downloading.
 
-import type { PrivacyChoices } from '@/lib/privacy-choices';
+import { defaultChoices, type PrivacyChoices } from '@/lib/privacy-choices';
 import type { HeldError } from '@/lib/sentry';
 
 // Sentry keeps this in session storage while a replay runs.
@@ -51,7 +51,7 @@ function clearReplayStorage() {
 }
 
 // The latest choices.
-let wanted: PrivacyChoices = { monitoring: false, replay: false };
+let wanted: PrivacyChoices = defaultChoices;
 
 // A yes may need a download, and the visitor may change their mind
 // meanwhile: check `wanted` again once it lands.
