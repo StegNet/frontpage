@@ -1,9 +1,9 @@
 'use client';
 
+import { clsx } from 'clsx';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { navLinks } from '@/content/navigation';
-import { cn } from '@/lib/utils';
 
 export function SiteNav() {
   // Strip a trailing slash so `/about/` still marks "About" as current.
@@ -21,9 +21,9 @@ export function SiteNav() {
             key={link.href}
             href={link.href}
             aria-current={current ? 'page' : undefined}
-            className={cn(
-              'rounded-md px-2.5 py-1 font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-              current && 'bg-muted text-foreground',
+            className={clsx(
+              'rounded-md px-2.5 py-1 font-medium transition-colors hover:bg-muted hover:text-foreground',
+              current ? 'bg-muted text-foreground' : 'text-muted-foreground',
             )}
           >
             {link.label}
