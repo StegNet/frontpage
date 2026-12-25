@@ -108,6 +108,23 @@
   }
 }
 
+@keyframes network-drift {
+  50% {
+    transform: translate(-1.5%, 2%);
+  }
+}
+
+/* The dash starts just before the line and ends just past it, then waits. */
+@keyframes network-pulse {
+  from {
+    stroke-dashoffset: 0.12;
+  }
+  40%,
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
 /* Text links: a faint underline that darkens on hover. */
 @utility link {
   @apply font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground;
@@ -143,5 +160,24 @@
 @utility animate-glow {
   @media (prefers-reduced-motion: no-preference) {
     animation: glow-drift 18s ease-in-out infinite;
+  }
+}
+
+/* The home page's network drawing: a slow sway for the whole drawing. */
+@utility network-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: network-drift 24s ease-in-out infinite;
+  }
+}
+
+/* A light that runs along one line of the network. The line needs
+   pathLength="1". Hidden unless it moves: standing still, it would look like
+   a stray mark. */
+@utility network-pulse {
+  opacity: 0;
+  stroke-dasharray: 0.12 1.12;
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 1;
+    animation: network-pulse 7s linear infinite both;
   }
 }
