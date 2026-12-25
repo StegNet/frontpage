@@ -58,6 +58,9 @@ jobs:
           SENTRY_AUTH_TOKEN: ''
         run: bun run build
 
+      - name: Check how much JavaScript each page loads
+        run: node scripts/js-size.mjs
+
       - name: Capture snapshots
         run: bun run snapshots
 
