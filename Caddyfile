@@ -56,6 +56,7 @@
 :8080 {
 	root * /srv
 
+	# For anything without a ready-made copy (see file_server below).
 	encode zstd gzip
 
 	import response_headers
@@ -84,7 +85,11 @@
 	# (handle_errors below serves Next's exported 404 page with that status).
 	try_files {path} {path}.html {path}/index.html =404
 
-	file_server
+	# The image build writes a .br and a .gz copy next to each text file
+	# (scripts/precompress.mjs). Send those instead of compressing per request.
+	file_server {
+		precompressed br gzip
+	}
 
 	# Serve Next's exported 404 page with the right status.
 	handle_errors {
@@ -92,6 +97,8 @@
 		header Cache-Control "no-cache"
 		@notfound expression {err.status_code} == 404
 		rewrite @notfound /404.html
-		file_server
+		file_server {
+			precompressed br gzip
+		}
 	}
 }
