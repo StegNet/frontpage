@@ -1,21 +1,14 @@
 import Link from 'next/link';
 import { ArrowRight, LockKeyhole, Send } from 'lucide-react';
 import { Section } from '@/components/layout/section';
+import { ContactCardHeader } from '@/components/sections/contact/contact-card-header';
 import { buttonClasses } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
-import { IconTile } from '@/components/ui/icon-tile';
 import { dataProtection } from '@/content/contact';
 import { emailTemplates } from '@/content/emails';
 import { org } from '@/content/organisation';
 import { mailto } from '@/lib/mailto';
-import { cn } from '@/lib/utils';
 
 const requestLink = mailto(
   emailTemplates.dataProtection.subject,
@@ -32,11 +25,11 @@ export function DataProtection() {
       lead={dataProtection.lead}
     >
       <Card className="reveal mx-auto mt-8 max-w-xl overflow-visible">
-        <CardHeader>
-          <IconTile icon={LockKeyhole} className="mb-3" />
-          <CardTitle className="text-lg">{org.dpo.name}</CardTitle>
-          <CardDescription>{dataProtection.role}</CardDescription>
-        </CardHeader>
+        <ContactCardHeader
+          icon={LockKeyhole}
+          title={org.dpo.name}
+          text={dataProtection.role}
+        />
         <CardContent className="space-y-4">
           <div className="flex items-center gap-1">
             <a
@@ -50,10 +43,7 @@ export function DataProtection() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href={requestLink}
-              className={cn(
-                buttonClasses({ variant: 'outline', size: 'lg' }),
-                'px-3',
-              )}
+              className={buttonClasses({ variant: 'outline', size: 'lg' })}
             >
               <Send aria-hidden data-icon="inline-start" />
               {dataProtection.action}

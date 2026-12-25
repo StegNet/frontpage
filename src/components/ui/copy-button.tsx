@@ -40,10 +40,16 @@ export function CopyButton({
     );
   }
 
+  // Read out by screen readers.
+  const announcement = {
+    idle: '',
+    copied: `Copied ${label}`,
+    error: `Could not copy ${label}`,
+  };
+
   return (
     <span className="relative inline-flex shrink-0">
       <Button
-        type="button"
         variant="ghost"
         size="icon-sm"
         onClick={copy}
@@ -61,11 +67,7 @@ export function CopyButton({
         )}
       </Button>
       <span role="status" aria-live="polite" className="sr-only">
-        {state === 'copied'
-          ? `Copied ${label}`
-          : state === 'error'
-            ? `Could not copy ${label}`
-            : ''}
+        {announcement[state]}
       </span>
       {state === 'error' && (
         <span className="absolute top-full right-0 z-10 mt-1 w-max max-w-56 rounded-md bg-popover px-2 py-1 text-xs text-popover-foreground shadow-md ring-1 ring-foreground/10">

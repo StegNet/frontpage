@@ -4,7 +4,6 @@ import { emailTemplates } from '@/content/emails';
 import { hero } from '@/content/home';
 import { org } from '@/content/organisation';
 import { mailto } from '@/lib/mailto';
-import { cn } from '@/lib/utils';
 
 const { membership } = emailTemplates;
 
@@ -26,7 +25,7 @@ export function Hero() {
       <div className="enter enter-delay-200 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         <a
           href={mailto(membership.subject, membership.body)}
-          className={cn(buttonClasses({ size: 'lg' }), 'px-4')}
+          className={buttonClasses({ size: 'xl' })}
         >
           {hero.join}
         </a>

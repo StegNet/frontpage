@@ -11,19 +11,14 @@ const nextConfig: NextConfig = {
   },
 };
 
+// Build-time Sentry options:
+// https://docs.sentry.io/platforms/javascript/guides/nextjs/configuration/build/
 export default withSentryConfig(nextConfig, {
-  // For all available options, see:
-  // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
   org: 'stegnet',
   project: 'stegnet-frontpage',
+  // Only the release build has a token. Without one nothing is uploaded.
   authToken: process.env.SENTRY_AUTH_TOKEN,
-
-  debug: false,
   silent: !process.env.CI,
-
-  // For all available options, see:
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
 
   // Upload a larger set of source maps for prettier stack traces (increases build time)
   widenClientFileUpload: true,
@@ -36,11 +31,9 @@ export default withSentryConfig(nextConfig, {
     // job), not here — the build produces one env-agnostic image.
   },
 
-  webpack: {
-    // Tree-shaking options for reducing bundle size
-    treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
-      removeDebugLogging: true,
-    },
+  // Leaves the SDK's own debug logging out of the Sentry code, which makes
+  // it about 2 kB smaller to download.
+  bundleSizeOptimizations: {
+    excludeDebugStatements: true,
   },
 });

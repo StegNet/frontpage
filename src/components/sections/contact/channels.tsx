@@ -1,17 +1,10 @@
 import { ExternalLink, Mail, MapPin, Send } from 'lucide-react';
+import { ContactCardHeader } from '@/components/sections/contact/contact-card-header';
 import { buttonClasses } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
-import { IconTile } from '@/components/ui/icon-tile';
 import { channels } from '@/content/contact';
 import { formattedAddress, org } from '@/content/organisation';
-import { cn } from '@/lib/utils';
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formattedAddress)}`;
 
@@ -24,11 +17,7 @@ export function Channels() {
       className="mt-12 grid w-full max-w-4xl gap-4 md:grid-cols-5"
     >
       <Card className="md:col-span-3 enter" style={{ animationDelay: '250ms' }}>
-        <CardHeader>
-          <IconTile icon={Mail} className="mb-3" />
-          <CardTitle className="text-lg">{email.title}</CardTitle>
-          <CardDescription>{email.lead}</CardDescription>
-        </CardHeader>
+        <ContactCardHeader icon={Mail} title={email.title} text={email.lead} />
         <CardContent className="mt-auto space-y-4">
           <div className="flex items-center gap-1">
             <a
@@ -41,7 +30,7 @@ export function Channels() {
           </div>
           <a
             href={`mailto:${org.email}`}
-            className={cn(buttonClasses({ size: 'lg' }), 'px-3')}
+            className={buttonClasses({ size: 'lg' })}
           >
             <Send aria-hidden data-icon="inline-start" />
             {email.action}
@@ -50,11 +39,11 @@ export function Channels() {
       </Card>
 
       <Card className="md:col-span-2 enter" style={{ animationDelay: '350ms' }}>
-        <CardHeader>
-          <IconTile icon={MapPin} className="mb-3" />
-          <CardTitle className="text-lg">{office.title}</CardTitle>
-          <CardDescription>{office.lead}</CardDescription>
-        </CardHeader>
+        <ContactCardHeader
+          icon={MapPin}
+          title={office.title}
+          text={office.lead}
+        />
         <CardContent className="mt-auto space-y-4">
           <div className="flex items-start justify-between gap-2">
             <address className="text-base not-italic">
@@ -70,10 +59,7 @@ export function Channels() {
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-              buttonClasses({ variant: 'outline', size: 'lg' }),
-              'px-3',
-            )}
+            className={buttonClasses({ variant: 'outline', size: 'lg' })}
           >
             <ExternalLink aria-hidden data-icon="inline-start" />
             {office.action}

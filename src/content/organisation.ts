@@ -31,13 +31,20 @@ export const org = {
   },
 } as const;
 
+// Croatian terms, kept as they appear on official documents.
+export const terms = {
+  oib: 'OIB',
+  registryNumber: 'Registarski broj',
+  seat: 'Sjedište',
+} as const;
+
 export const formattedAddress = `${org.address.street}, ${org.address.postalCode} ${org.address.city}, ${org.address.region}, ${org.address.country}`;
 
 // Rows for the OfficialDetails card. `mono` marks numbers.
-const legalName = { label: 'Legal name', value: org.legalName, mono: false };
-const oib = { label: 'OIB', value: org.oib, mono: true };
+const legalName = { label: 'Legal name', value: org.legalName };
+const oib = { label: terms.oib, value: org.oib, mono: true };
 const registryNumber = {
-  label: 'Registarski broj',
+  label: terms.registryNumber,
   value: org.registryNumber,
   mono: true,
 };
@@ -45,10 +52,10 @@ const registryNumber = {
 // The about page shows every detail.
 export const officialDetails = [
   legalName,
-  { label: 'English name', value: org.alternateName, mono: false },
+  { label: 'English name', value: org.alternateName },
   oib,
   registryNumber,
-  { label: 'Sjedište', value: formattedAddress, mono: false },
+  { label: terms.seat, value: formattedAddress },
 ];
 
 // The contact page shows a shorter list, because the address has its own card.

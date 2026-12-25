@@ -6,6 +6,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { emailTemplates } from '@/content/emails';
+import { terms } from '@/content/organisation';
 
 // The contact page's text, in page order.
 
@@ -30,7 +31,7 @@ export const channels = {
     action: 'Write to us',
   },
   office: {
-    title: 'Sjedište',
+    title: terms.seat,
     lead: 'Registered office',
     action: 'Open in Maps',
   },

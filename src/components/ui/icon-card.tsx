@@ -21,7 +21,7 @@ export function IconCard({
   text: string;
 }) {
   return (
-    <Card className="group h-full hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1">
+    <Card lift className="group h-full">
       <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 sm:grid-cols-1 sm:items-start sm:gap-2">
         <IconTile
           icon={icon}

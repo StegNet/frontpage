@@ -14,9 +14,9 @@ const options: { theme: Theme; label: string }[] = [
 ];
 
 /**
- * The sun and moon button with its three-option menu. The menu is a native
- * popover: the browser opens it, closes it on Escape or an outside click, and
- * returns focus to the button.
+ * The sun and moon button in the top right corner, with its three-option
+ * menu. The menu is a native popover: the browser opens it, closes it on
+ * Escape or an outside click, and returns focus to the button.
  */
 export function ThemeToggle() {
   useLayoutEffect(() => {
@@ -27,10 +27,10 @@ export function ThemeToggle() {
   }, []);
 
   return (
-    <>
+    <div className="fixed top-4 right-4 z-50">
       <Button variant="outline" size="icon" popoverTarget={MENU_ID}>
-        <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-        <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
+        <Sun className="scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
+        <Moon className="absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
         <span className="sr-only">Toggle theme</span>
       </Button>
       <div
@@ -38,7 +38,7 @@ export function ThemeToggle() {
         popover="auto"
         role="group"
         aria-label="Theme"
-        // Sits under the button, which the layout fixes at top-4 right-4.
+        // Sits under the button.
         className="fixed inset-auto top-13 right-4 m-0 min-w-32 origin-top-right rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 transition-[opacity,scale] duration-100 motion-reduce:transition-none starting:open:scale-95 starting:open:opacity-0"
       >
         {options.map(({ theme, label }) => (
@@ -54,6 +54,6 @@ export function ThemeToggle() {
           </button>
         ))}
       </div>
-    </>
+    </div>
   );
 }
