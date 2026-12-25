@@ -86,12 +86,12 @@ jobs:
 
       - name: Check the image serves the site safely
         run: |
-          docker run -d --name site -p 8080:8080 frontpage:ci
+          # The build has no dotfiles, so put one there: without it /.env is
+          # a 404 even if the rule that hides dotfiles is gone.
+          docker run -d --name site -p 8080:8080 \
+            -v "$PWD/package.json:/srv/.env:ro" frontpage:ci
           trap 'docker logs site' EXIT
-          for attempt in $(seq 1 30); do
-            curl -fsS -o /dev/null http://localhost:8080/ && break
-            sleep 0.5
-          done
+          curl -fsS -o /dev/null --retry 15 --retry-delay 1 --retry-all-errors http://localhost:8080/
 
           expect() {
             status="$(curl -s -o /dev/null -w '%{http_code}' -X "$1" "http://localhost:8080$2")"
@@ -108,19 +108,23 @@ jobs:
           expect GET /.env 404
           expect POST / 405
 
-          headers="$(curl -sI http://localhost:8080/)"
-          for header in Content-Security-Policy Strict-Transport-Security X-Content-Type-Options X-Frame-Options; do
-            if ! grep -qi "^$header:" <<<"$headers"; then
-              echo "::error::The $header header is missing."
-              exit 1
-            fi
+          # Error pages get their headers from a second import in the
+          # Caddyfile, so check one of those too.
+          for path in / /this-page-does-not-exist; do
+            headers="$(curl -sI "http://localhost:8080$path")"
+            for header in "Content-Security-Policy: .*script-src-attr 'none'" Strict-Transport-Security: X-Content-Type-Options: X-Frame-Options:; do
+              if ! grep -qi "^$header" <<<"$headers"; then
+                echo "::error::$path is missing the header $header"
+                exit 1
+              fi
+            done
           done
 
           if [ "$(docker exec site id -u)" = "0" ]; then
             echo "::error::Caddy runs as root."
             exit 1
           fi
-          if docker exec site test -w /srv/index.html; then
+          if docker exec site sh -c 'test -w /srv || test -w /srv/index.html'; then
             echo "::error::The server can write to the site's files."
             exit 1
           fi
