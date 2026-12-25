@@ -1,5 +1,6 @@
-import { emailTemplates, mailto } from '@/lib/mailto';
-import { org } from '@/lib/org';
+import { emailTemplates } from '@/content/emails';
+import { mailto } from '@/lib/mailto';
+import { org } from '@/content/organisation';
 
 // RFC 9116: tells security researchers where to report vulnerabilities.
 // Generated at build time; every release pushes Expires a year ahead.

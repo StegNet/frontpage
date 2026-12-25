@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import { emailTemplates } from '../src/lib/mailto';
-import { formattedAddress, org } from '../src/lib/org';
+import { emailTemplates } from '../src/content/emails';
+import { formattedAddress, org } from '../src/content/organisation';
 
 // Exercise the exported page with the existing Playwright harness. Clipboard
 // outcomes are controlled per browser context so these tests need no OS access.

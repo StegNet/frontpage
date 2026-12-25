@@ -1,22 +1,6 @@
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
-
-// Bump both when the policy changes; the date is shown at the top and bottom.
-// A change to what needs consent also needs a new VERSION in privacy-choices.
-export const policyVersion = '1.0';
-export const effective = { en: '4 December 2026', hr: '4. prosinca 2026.' };
-
-export type PolicyText = {
-  lang: 'en' | 'hr';
-  badge: string;
-  title: string;
-  meta: string;
-  contents: string;
-  /** Link to the same policy in the other language. */
-  other: { href: string; label: string; lang: 'en' | 'hr' };
-  sections: { id: string; title: string; body: ReactNode }[];
-};
+import type { PolicyText } from '@/content/privacy/policy';
 
 export function PrivacyPolicy({ text }: { text: PolicyText }) {
   return (
