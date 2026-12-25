@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Footer } from '@/components/layout/footer';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
-import { PrivacyBanner } from '@/components/privacy-banner';
+import { PrivacyBanner } from '@/components/privacy/privacy-banner';
 import { SiteNav } from '@/components/layout/site-nav';
 import { org } from '@/content/organisation';
 import { themeScript } from '@/lib/theme';
