@@ -64,7 +64,7 @@ export function Network({ className }: { className?: string }) {
       className={cn(
         // The mask fades the drawing out towards its edges, so it has no frame
         // and thins out behind the text.
-        'network-drift pointer-events-none absolute -z-10 [mask-image:radial-gradient(closest-side,black_35%,transparent)]',
+        'pointer-events-none absolute -z-10 [mask-image:radial-gradient(closest-side,black_35%,transparent)]',
         className,
       )}
     >

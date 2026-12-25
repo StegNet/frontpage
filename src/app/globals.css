@@ -108,12 +108,6 @@
   }
 }
 
-@keyframes network-drift {
-  50% {
-    transform: translate(-1.5%, 2%);
-  }
-}
-
 /* The dash starts just before the line and ends just past it, then waits. */
 @keyframes network-pulse {
   from {
@@ -160,13 +154,6 @@
 @utility animate-glow {
   @media (prefers-reduced-motion: no-preference) {
     animation: glow-drift 18s ease-in-out infinite;
-  }
-}
-
-/* The home page's network drawing: a slow sway for the whole drawing. */
-@utility network-drift {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: network-drift 24s ease-in-out infinite;
   }
 }
 
