@@ -1,17 +1,27 @@
-import * as React from 'react';
+import type { ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
-function Card({
+const liftOnHover =
+  'hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1';
+
+/**
+ * A rounded panel. `size` sets its padding and the gap between its parts;
+ * `lift` raises it a little under the pointer.
+ */
+export function Card({
   className,
   size = 'default',
+  lift = false,
   ...props
-}: React.ComponentProps<'div'> & { size?: 'default' | 'sm' }) {
+}: ComponentProps<'div'> & { size?: 'default' | 'sm'; lift?: boolean }) {
   return (
     <div
+      // The tests find cards by data-slot. CardTitle reads data-size.
       data-slot="card"
       data-size={size}
       className={cn(
         'group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] data-[size=sm]:[--card-spacing:--spacing(3)]',
+        lift && liftOnHover,
         className,
       )}
       {...props}
@@ -19,12 +29,11 @@ function Card({
   );
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
+export function CardHeader({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      data-slot="card-header"
       className={cn(
-        'group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-xl px-(--card-spacing) has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)',
+        'grid auto-rows-min items-start gap-1 px-(--card-spacing)',
         className,
       )}
       {...props}
@@ -32,12 +41,11 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
+export function CardTitle({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      data-slot="card-title"
       className={cn(
-        'font-heading text-base leading-snug font-medium group-data-[size=sm]/card:text-sm',
+        'text-base leading-snug font-medium group-data-[size=sm]/card:text-sm',
         className,
       )}
       {...props}
@@ -45,24 +53,18 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
+export function CardDescription({
+  className,
+  ...props
+}: ComponentProps<'div'>) {
   return (
     <div
-      data-slot="card-description"
       className={cn('text-sm text-muted-foreground', className)}
       {...props}
     />
   );
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="card-content"
-      className={cn('px-(--card-spacing)', className)}
-      {...props}
-    />
-  );
+export function CardContent({ className, ...props }: ComponentProps<'div'>) {
+  return <div className={cn('px-(--card-spacing)', className)} {...props} />;
 }
-
-export { Card, CardHeader, CardTitle, CardDescription, CardContent };

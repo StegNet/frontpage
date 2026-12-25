@@ -26,19 +26,13 @@ export function JoinButtons({
         className,
       )}
     >
-      <a
-        href={membershipLink}
-        className={cn(buttonClasses({ size: 'lg' }), 'px-4')}
-      >
+      <a href={membershipLink} className={buttonClasses({ size: 'xl' })}>
         <Mail aria-hidden data-icon="inline-start" />
         {hero.join}
       </a>
       <Link
         href="/contact"
-        className={cn(
-          buttonClasses({ variant: 'outline', size: 'lg' }),
-          'px-4',
-        )}
+        className={buttonClasses({ variant: 'outline', size: 'xl' })}
       >
         {contactLabel}
         <ArrowRight aria-hidden data-icon="inline-end" />

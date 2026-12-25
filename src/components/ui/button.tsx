@@ -20,11 +20,13 @@ const variants = {
 // An icon marked data-icon="inline-start" or "inline-end" sits closer to the
 // edge than text does.
 const withText =
-  'gap-1.5 rounded-lg px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2';
+  'gap-1.5 rounded-lg has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2';
 
 const sizes = {
-  default: `h-8 ${withText}`,
-  lg: `h-9 ${withText}`,
+  default: `h-8 px-2.5 ${withText}`,
+  // Taller, for the links that look like buttons. xl is the wider of the two.
+  lg: `h-9 px-3 ${withText}`,
+  xl: `h-9 px-4 ${withText}`,
   icon: 'size-8 rounded-lg',
   'icon-sm': 'size-7 rounded-[min(var(--radius-md),12px)]',
 };
@@ -42,11 +44,7 @@ export function buttonClasses({
   return `${base} ${variants[variant]} ${sizes[size]}`;
 }
 
-/**
- * `className` is added to the look, not merged into it. To replace part of
- * the look, as the wider link buttons do, use `cn(buttonClasses(...), ...)`
- * in a server component.
- */
+/** `className` is added to the look. It can't replace part of it. */
 export function Button({
   className,
   variant,

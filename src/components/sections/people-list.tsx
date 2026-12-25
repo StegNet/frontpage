@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar } from '@/components/ui/avatar';
 import {
   Card,
   CardContent,
@@ -40,12 +40,10 @@ function PeopleCards({ people }: { people: readonly Person[] }) {
           className="reveal w-full sm:w-[calc(50%_-_0.5rem)]"
           style={{ animationDelay: `${i * 100}ms` }}
         >
-          <Card className="h-full justify-center hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1">
+          <Card lift className="h-full justify-center">
             <CardContent className="flex items-center gap-4 sm:gap-5 sm:px-6">
-              <Avatar className="size-14 ring-2 ring-glow-warm/30 ring-offset-2 ring-offset-card sm:size-16">
-                <AvatarFallback className="bg-gradient-to-br from-glow-warm/15 to-glow-pink/15 text-lg font-medium text-foreground">
-                  {person.initials}
-                </AvatarFallback>
+              <Avatar className="size-14 bg-gradient-to-br from-glow-warm/15 to-glow-pink/15 text-lg font-medium text-foreground ring-2 ring-glow-warm/30 ring-offset-2 ring-offset-card sm:size-16">
+                {person.initials}
               </Avatar>
               <div className="grid min-w-0 gap-0.5">
                 <CardTitle className="text-base sm:text-lg">
@@ -71,11 +69,7 @@ function PeopleRows({ people }: { people: readonly Person[] }) {
     <ul className="mt-3 flex list-none flex-col gap-3">
       {people.map((person) => (
         <li key={person.name} className="flex items-center gap-3">
-          <Avatar className="size-10">
-            <AvatarFallback className="text-sm font-medium">
-              {person.initials}
-            </AvatarFallback>
-          </Avatar>
+          <Avatar className="size-10 font-medium">{person.initials}</Avatar>
           <div className="min-w-0">
             <p className="text-sm font-medium">{person.name}</p>
             <Roles
