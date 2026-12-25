@@ -6,8 +6,6 @@
       "name": "stegnet-frontend",
       "dependencies": {
         "@base-ui/react": "^1.9.0",
-        "@logtape/logtape": "^2.4.3",
-        "@logtape/sentry": "^2.4.3",
         "@sentry/nextjs": "^11.23.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -212,10 +210,6 @@
     "@jridgewell/sourcemap-codec": ["@jridgewell/sourcemap-codec@1.6.0", "", {}, "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="],
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
-
-    "@logtape/logtape": ["@logtape/logtape@2.4.3", "", {}, "sha512-EkXZ9QjKT3yTeA3HN3eCNlMJ0heTx3+WIC1RUAH68qvkqIZRwIbRSBzM7vBXSjtf4qSON9h0j9X1gvQeIywr+w=="],
-
-    "@logtape/sentry": ["@logtape/sentry@2.4.3", "", { "peerDependencies": { "@logtape/logtape": "^2.4.3", "@sentry/core": ">=8.0.0" } }, "sha512-uLERqt+INWxl2xaYCtEUN3UHi6cso751MilDwGfoyITIhujCodt3o0TBpF7Qb5wQatTMMiftY6VcP9QE10EHiw=="],
 
     "@modelcontextprotocol/core": ["@modelcontextprotocol/core@2.5.0", "", { "dependencies": { "zod": "^4.2.0" } }, "sha512-rnEcZtyZm/TLb0jmeeHpq4vRGFqUWjwx/6Jrlp3Bd41xAIDD6V27h8E+551bI6NjRIBybN74dUA5rWdKlKeD4A=="],
 

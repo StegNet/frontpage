@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { buttonVariants } from '@/components/ui/button';
-import { LogPageView } from '@/components/log-page-view';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
 import { emailTemplates, mailto } from '@/lib/mailto';
 import { leadership, org, team } from '@/lib/org';
@@ -131,7 +130,6 @@ export default function Home() {
     <main className="relative w-full flex-1 overflow-x-clip px-4 pb-16 sm:px-6">
       {/* Width cap lives here, not on <main>, so the glow is clipped by the viewport, not the column. */}
       <div className="relative mx-auto max-w-5xl">
-        <LogPageView message="Rendering home page..." />
         <RevealOnScroll />
         <div
           aria-hidden

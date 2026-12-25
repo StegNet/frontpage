@@ -31,9 +31,6 @@
 # so handle_errors needs them again (the 404 page runs scripts too).
 (response_headers) {
 	header {
-		# Enable Sentry browser profiling (replaces the removed Next headers()).
-		Document-Policy "js-profiling"
-
 		# Security headers.
 		# CSP: the static export has inline scripts and styles, so they need
 		# 'unsafe-inline' (nonces need a server). Errors only go to Sentry's EU
