@@ -62,7 +62,7 @@ The text and data in `src/content/`:
 | `people.ts`          | Leadership and team members                            |
 | `navigation.ts`      | The list of pages, read by the nav, footer and sitemap |
 | `emails.ts`          | Subjects and outlines for the ready-made emails        |
-| `home.ts`            | Home page text                                         |
+| `home.ts`            | Home page text, and the site's title and description   |
 | `about.ts`           | About page text                                        |
 | `contact.ts`         | Contact page text                                      |
 | `not-found.ts`       | 404 page text                                          |

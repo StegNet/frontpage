@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Footer } from '@/components/layout/footer';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
-import { PrivacyBanner } from '@/components/privacy/privacy-banner';
 import { SiteNav } from '@/components/layout/site-nav';
 import { StructuredData } from '@/components/layout/structured-data';
+import { PrivacyBanner } from '@/components/privacy/privacy-banner';
+import { meta } from '@/content/home';
+import { org } from '@/content/organisation';
 import { themeScript } from '@/lib/theme';
 import './globals.css';
 
@@ -18,13 +20,9 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-const siteDescription =
-  'Udruga za digitalne tehnologije StegNet — StegNet Digital Technologies Association, Vinež, Croatia.';
-
 export const metadata: Metadata = {
-  metadataBase: new URL('https://stegnet.com'),
-  title: 'StegNet',
-  description: siteDescription,
+  metadataBase: new URL(org.url),
+  ...meta,
   alternates: {
     canonical: '/',
   },
@@ -33,10 +31,9 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: 'StegNet',
-    description: siteDescription,
-    url: 'https://stegnet.com',
-    siteName: 'StegNet',
+    ...meta,
+    url: org.url,
+    siteName: org.name,
     type: 'website',
   },
 };
@@ -56,9 +53,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className="min-h-full flex flex-col">
         <StructuredData />
         <SiteNav />
-        <div className="fixed top-4 right-4 z-50">
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
         {children}
         <Footer />
         <PrivacyBanner />
