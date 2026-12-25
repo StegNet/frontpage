@@ -86,7 +86,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
                 addressRegion: org.address.region,
                 addressCountry: org.address.countryCode,
               },
-            }),
+            })
+              // JSON.stringify leaves "<" alone, so a value containing
+              // "</script>" would end this element and run as markup.
+              .replace(/</g, '\\u003c'),
           }}
         />
         <SiteNav />
