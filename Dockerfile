@@ -53,9 +53,10 @@ FROM caddy:2-alpine AS runtime
 COPY --from=build /usr/src/app/out /srv
 COPY Caddyfile /etc/caddy/Caddyfile
 
-# non-root; caddy on :8080 (Traefik must target 8080)
+# non-root; caddy on :8080 (Traefik must target 8080). /srv stays owned by
+# root: the server only has to read the site, so it can't rewrite it either.
 RUN addgroup -S caddy 2>/dev/null || true; \
     adduser -S -D -H -G caddy caddy 2>/dev/null || true; \
-    chown -R caddy:caddy /srv /data /config
+    chown -R caddy:caddy /data /config
 USER caddy
 EXPOSE 8080

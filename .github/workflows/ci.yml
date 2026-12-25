@@ -32,10 +32,13 @@ jobs:
             script: typecheck
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Later steps don't push, so the token is not left in .git/config.
+          persist-credentials: false
 
       - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
@@ -51,7 +54,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Later steps don't push, so the token is not left in .git/config.
+          persist-credentials: false
 
       - name: Check the Dockerfile and package.json name the same Bun
         run: |
@@ -62,15 +68,63 @@ jobs:
           fi
 
       - name: Setup Blacksmith Builder
-        uses: useblacksmith/setup-docker-builder@v2
+        uses: useblacksmith/setup-docker-builder@9657a6e02ca6445e6d6ce5ffaf370f4828dea50d # v2.4.0
         with:
           # Own cache, so a pull request can't write into the layer cache that
           # release builds read from.
           cache-key: ${{ github.repository }}-ci
 
       - name: Build the image without pushing it
-        uses: useblacksmith/build-push-action@v2
+        uses: useblacksmith/build-push-action@9b0579bbec7a6cad2f171596c57e7ac1e7658850 # v2.3.0
         with:
           context: .
           push: false
+          # Loaded into Docker so the next step can run it.
+          load: true
+          tags: frontpage:ci
           provenance: false
+
+      - name: Check the image serves the site safely
+        run: |
+          # The build has no dotfiles, so put one there: without it /.env is
+          # a 404 even if the rule that hides dotfiles is gone.
+          docker run -d --name site -p 8080:8080 \
+            -v "$PWD/package.json:/srv/.env:ro" frontpage:ci
+          trap 'docker logs site' EXIT
+          curl -fsS -o /dev/null --retry 15 --retry-delay 1 --retry-all-errors http://localhost:8080/
+
+          expect() {
+            status="$(curl -s -o /dev/null -w '%{http_code}' -X "$1" "http://localhost:8080$2")"
+            if [ "$status" != "$3" ]; then
+              echo "::error::$1 $2 returned $status, expected $3"
+              exit 1
+            fi
+          }
+          expect GET / 200
+          expect GET /about 200
+          expect GET /privacy/hr 200
+          expect GET /.well-known/security.txt 200
+          expect GET /this-page-does-not-exist 404
+          expect GET /.env 404
+          expect POST / 405
+
+          # Error pages get their headers from a second import in the
+          # Caddyfile, so check one of those too.
+          for path in / /this-page-does-not-exist; do
+            headers="$(curl -sI "http://localhost:8080$path")"
+            for header in "Content-Security-Policy: .*script-src-attr 'none'" Strict-Transport-Security: X-Content-Type-Options: X-Frame-Options:; do
+              if ! grep -qi "^$header" <<<"$headers"; then
+                echo "::error::$path is missing the header $header"
+                exit 1
+              fi
+            done
+          done
+
+          if [ "$(docker exec site id -u)" = "0" ]; then
+            echo "::error::Caddy runs as root."
+            exit 1
+          fi
+          if docker exec site sh -c 'test -w /srv || test -w /srv/index.html'; then
+            echo "::error::The server can write to the site's files."
+            exit 1
+          fi
