@@ -27,13 +27,16 @@ jobs:
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
     env:
-      # Exposed at job level so the upload step can test for it; `secrets` is
-      # not available inside step `if:` expressions.
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      # Only says whether the token exists: `secrets` can't be read in a step's
+      # `if:`. The token itself goes to the upload step alone, so the
+      # install, the build and the tests never see it.
+      HAS_SENTRY_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN != '' }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Later steps don't push, so the token is not left in .git/config.
+          persist-credentials: false
           # Screenshot the PR head, not GitHub's synthetic merge commit, so the
           # sha Sentry records matches the one on the PR.
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -41,7 +44,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
 
@@ -52,10 +55,8 @@ jobs:
         run: bunx playwright install --with-deps chromium
 
       - name: Build static site
-        # Token blanked on purpose: PR builds must not create releases or
-        # upload source maps.
-        env:
-          SENTRY_AUTH_TOKEN: ''
+        # No Sentry token here on purpose: PR builds must not create releases
+        # or upload source maps.
         run: bun run build
 
       - name: Check how much JavaScript each page loads
@@ -66,14 +67,16 @@ jobs:
 
       - name: Upload snapshots to Sentry
         # Fork PRs have no access to secrets; skip rather than fail.
-        if: env.SENTRY_AUTH_TOKEN != ''
+        if: env.HAS_SENTRY_TOKEN == 'true'
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         # head/base sha, PR number and repo are auto-detected from the
         # GitHub Actions environment.
         run: bun run snapshots:upload
 
       - name: Upload snapshots as workflow artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: snapshots-${{ github.event.pull_request.head.sha || github.sha }}
           path: snapshots/out
