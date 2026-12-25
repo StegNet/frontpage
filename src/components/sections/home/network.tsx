@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 
 // The drawing: dots at these points of a 600 by 480 canvas, joined by lines.
@@ -50,6 +51,9 @@ const links: { from: number; to: number; pulse?: boolean }[] = [
   { from: 15, to: 16 },
 ];
 
+// The share of its line that a light covers.
+const LIGHT_FRACTION = 0.12;
+
 /**
  * The network behind the home page's title: dots joined by thin lines, in the
  * site's amber and pink. Decorative. It needs a `relative` parent that clips
@@ -87,27 +91,38 @@ export function Network({ className }: { className?: string }) {
         ))}
       </g>
 
-      {/* The travelling lights. pathLength makes each line one unit long, so
-          the same dash and keyframes fit lines of any length. */}
+      {/* The travelling lights. Each is a short piece of its line, moved along
+          it with a transform. Browsers can animate transform and opacity
+          off the main thread; animating the dash offset instead kept it about
+          a tenth busy on a slow phone. */}
       <g stroke="url(#network-colours)" strokeWidth="2.5" strokeLinecap="round">
         {links
           .filter((link) => link.pulse)
-          .map(({ from, to }, i) => (
-            <line
-              key={`${from}-${to}`}
-              x1={nodes[from].x}
-              y1={nodes[from].y}
-              x2={nodes[to].x}
-              y2={nodes[to].y}
-              pathLength={1}
-              className="network-pulse"
-              // Different starts and speeds, so the lights don't move in step.
-              style={{
-                animationDelay: `${i * 1.7}s`,
-                animationDuration: `${7 + (i % 3) * 2}s`,
-              }}
-            />
-          ))}
+          .map(({ from, to }, i) => {
+            const start = nodes[from];
+            const dx = nodes[to].x - start.x;
+            const dy = nodes[to].y - start.y;
+            return (
+              <line
+                key={`${from}-${to}`}
+                x1={start.x}
+                y1={start.y}
+                x2={start.x + dx * LIGHT_FRACTION}
+                y2={start.y + dy * LIGHT_FRACTION}
+                className="network-pulse"
+                style={
+                  {
+                    // How far the light travels to reach the other end.
+                    '--dx': `${dx * (1 - LIGHT_FRACTION)}px`,
+                    '--dy': `${dy * (1 - LIGHT_FRACTION)}px`,
+                    // Different starts and speeds, so the lights don't move in step.
+                    animationDelay: `${i * 1.7}s`,
+                    animationDuration: `${7 + (i % 3) * 2}s`,
+                  } as CSSProperties
+                }
+              />
+            );
+          })}
       </g>
 
       <g fill="url(#network-colours)">

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 
 type CopyState = 'idle' | 'copied' | 'error';
 
@@ -14,12 +13,10 @@ type CopyState = 'idle' | 'copied' | 'error';
 export function CopyButton({
   value,
   label,
-  className,
 }: {
   value: string;
   /** What is being copied, e.g. "email address" — used for the accessible name. */
   label: string;
-  className?: string;
 }) {
   const [state, setState] = useState<CopyState>('idle');
   const timeout = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -52,7 +49,7 @@ export function CopyButton({
         onClick={copy}
         aria-label={`Copy ${label}`}
         title={`Copy ${label}`}
-        className={cn('text-muted-foreground', className)}
+        className="text-muted-foreground"
       >
         {state === 'copied' ? (
           <Check

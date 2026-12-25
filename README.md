@@ -48,7 +48,8 @@ src/
   content/        all text and data
   lib/            small helpers: theme, privacy choices, Sentry loading
 snapshots/        Playwright tests and the screenshots they take
-scripts/          js-size.mjs, the JavaScript size check
+scripts/          js-size.mjs, the JavaScript size check, and precompress.mjs,
+                  which the image build runs to make Brotli and gzip copies
 Caddyfile         how the built site is served, including security headers
 Dockerfile        builds the site and packs it with Caddy
 ```
