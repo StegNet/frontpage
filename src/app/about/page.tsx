@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { buttonClasses } from '@/components/ui/button';
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -16,11 +14,12 @@ import { Glow } from '@/components/layout/glow';
 import { PageHero } from '@/components/layout/page-hero';
 import { RevealOnScroll } from '@/components/layout/reveal-on-scroll';
 import { SectionHeading } from '@/components/layout/section-heading';
+import { PeopleList } from '@/components/sections/people-list';
 import { audiences, facts, sections, steps } from '@/content/about';
 import { emailTemplates } from '@/content/emails';
 import { mailto } from '@/lib/mailto';
 import { formattedAddress, org } from '@/content/organisation';
-import { leadership, team, type Person } from '@/content/people';
+import { leadership, team } from '@/content/people';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -44,47 +43,6 @@ const officialDetails = [
   { label: 'Registarski broj', value: org.registryNumber, mono: true },
   { label: 'Sjedište', value: formattedAddress, mono: false },
 ] as const;
-
-// Two wide cards per row (four narrow ones in a row looked cramped). A lone
-// last card is centred, so odd counts stay balanced.
-function PeopleList({ people }: { people: readonly Person[] }) {
-  return (
-    <ul className="mt-8 flex list-none flex-wrap justify-center gap-4">
-      {people.map((person, i) => (
-        <li
-          key={person.name}
-          className="reveal w-full sm:w-[calc(50%_-_0.5rem)]"
-          style={{ animationDelay: `${i * 100}ms` }}
-        >
-          <Card className="h-full justify-center hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1">
-            <CardContent className="flex items-center gap-4 sm:gap-5 sm:px-6">
-              <Avatar className="size-14 ring-2 ring-glow-warm/30 ring-offset-2 ring-offset-card sm:size-16">
-                <AvatarFallback className="bg-gradient-to-br from-glow-warm/15 to-glow-pink/15 text-lg font-medium text-foreground">
-                  {person.initials}
-                </AvatarFallback>
-              </Avatar>
-              <div className="grid min-w-0 gap-0.5">
-                <CardTitle className="text-base sm:text-lg">
-                  {person.name}
-                </CardTitle>
-                {/* Lines wrap between roles before breaking inside one. */}
-                <p className="flex flex-wrap gap-x-1 text-sm font-medium">
-                  {person.roles.map((role, i) => (
-                    <span key={role}>
-                      {role}
-                      {i < person.roles.length - 1 && ' ·'}
-                    </span>
-                  ))}
-                </p>
-                <CardDescription>{person.title}</CardDescription>
-              </div>
-            </CardContent>
-          </Card>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function About() {
   return (
