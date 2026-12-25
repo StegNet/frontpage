@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 // The drawing: dots at these points of a 600 by 480 canvas, joined by lines.
 // `hub` dots are larger and have a soft halo.

@@ -4,7 +4,7 @@ import { buttonClasses } from '@/components/ui/button';
 import { hero } from '@/content/about';
 import { emailTemplates } from '@/content/emails';
 import { mailto } from '@/lib/mailto';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const membershipLink = mailto(
   emailTemplates.membership.subject,

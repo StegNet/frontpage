@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 /** A round frame for a person's initials. */
 export function Avatar({ className, ...props }: ComponentProps<'span'>) {

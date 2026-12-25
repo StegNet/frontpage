@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Card } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
 import { org } from '@/content/organisation';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 type Row = { label: string; value: string; mono: boolean };
 

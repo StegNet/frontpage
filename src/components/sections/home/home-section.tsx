@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 /** A home page section: a line above, a left-aligned title, then the content. */
 export function HomeSection({

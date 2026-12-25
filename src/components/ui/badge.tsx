@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 /** A small outlined pill, used as the label above page titles. */
 export function Badge({ className, ...props }: ComponentProps<'span'>) {
