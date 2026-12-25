@@ -15,7 +15,7 @@ import { dataProtection } from '@/content/contact';
 import { emailTemplates } from '@/content/emails';
 import { org } from '@/content/organisation';
 import { mailto } from '@/lib/mailto';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const requestLink = mailto(
   emailTemplates.dataProtection.subject,

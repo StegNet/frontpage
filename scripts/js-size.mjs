@@ -15,7 +15,7 @@ import { kb, out, outFiles } from './lib.mjs';
 // 147 kB after it. The budget keeps that from creeping back: raise it on
 // purpose, in a pull request that says what the extra JavaScript is for.
 // A jump of about 9 kB usually means a client component imports cn() from
-// lib/utils, which brings tailwind-merge with it.
+// lib/cn, which brings tailwind-merge with it.
 const BUDGET_KB = 153;
 
 const rows = outFiles('.html')

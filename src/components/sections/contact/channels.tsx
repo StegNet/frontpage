@@ -11,7 +11,7 @@ import { CopyButton } from '@/components/ui/copy-button';
 import { IconTile } from '@/components/ui/icon-tile';
 import { channels } from '@/content/contact';
 import { formattedAddress, org } from '@/content/organisation';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formattedAddress)}`;
 

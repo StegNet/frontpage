@@ -4,7 +4,7 @@ import { emailTemplates } from '@/content/emails';
 import { hero } from '@/content/home';
 import { org } from '@/content/organisation';
 import { mailto } from '@/lib/mailto';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 const { membership } = emailTemplates;
 
