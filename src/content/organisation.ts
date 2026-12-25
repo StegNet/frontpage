@@ -33,11 +33,23 @@ export const org = {
 
 export const formattedAddress = `${org.address.street}, ${org.address.postalCode} ${org.address.city}, ${org.address.region}, ${org.address.country}`;
 
-// The rows under "Official details" on the about page. `mono` marks numbers.
+// Rows for the OfficialDetails card. `mono` marks numbers.
+const legalName = { label: 'Legal name', value: org.legalName, mono: false };
+const oib = { label: 'OIB', value: org.oib, mono: true };
+const registryNumber = {
+  label: 'Registarski broj',
+  value: org.registryNumber,
+  mono: true,
+};
+
+// The about page shows every detail.
 export const officialDetails = [
-  { label: 'Legal name', value: org.legalName, mono: false },
+  legalName,
   { label: 'English name', value: org.alternateName, mono: false },
-  { label: 'OIB', value: org.oib, mono: true },
-  { label: 'Registarski broj', value: org.registryNumber, mono: true },
+  oib,
+  registryNumber,
   { label: 'Sjedište', value: formattedAddress, mono: false },
-] as const;
+];
+
+// The contact page shows a shorter list, because the address has its own card.
+export const registrationDetails = [legalName, oib, registryNumber];
