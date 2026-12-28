@@ -42,6 +42,11 @@ RUN --mount=type=cache,target=/usr/src/app/.next/cache \
     SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN 2>/dev/null)" \
     bun run build
 
+# After the build, in its own layer, so a change to the script doesn't
+# rebuild the site.
+COPY scripts/lib.mjs scripts/precompress.mjs ./scripts/
+RUN node scripts/precompress.mjs
+
 # optional local hot-reload: docker build --target dev (bind-mount source)
 FROM deps AS dev
 WORKDIR /usr/src/app

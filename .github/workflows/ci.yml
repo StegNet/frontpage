@@ -120,6 +120,13 @@ jobs:
             done
           done
 
+          # Caddy can't make Brotli itself, so this only passes when the
+          # copies made during the image build are there.
+          if ! curl -sI -H 'Accept-Encoding: br' http://localhost:8080/ | grep -qi '^Content-Encoding: br'; then
+            echo "::error::The home page was not sent with Brotli."
+            exit 1
+          fi
+
           if [ "$(docker exec site id -u)" = "0" ]; then
             echo "::error::Caddy runs as root."
             exit 1

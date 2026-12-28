@@ -6,32 +6,22 @@
 // import(), such as Sentry after consent, is not part of a first visit, and
 // neither is the noModule polyfill file, which current browsers skip.
 
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { kb, out, outFiles } from './lib.mjs';
 
-const out = join(import.meta.dirname, '..', 'out');
-
-// Gzip kB per page. Pages loaded 221 to 223 kB before the 2026 rework and 156 to
-// 157 kB after it. The budget keeps that from creeping back: raise it on
+// Gzip kB per page. Pages loaded 221 to 223 kB before the 2026 rework and about
+// 147 kB after it. The budget keeps that from creeping back: raise it on
 // purpose, in a pull request that says what the extra JavaScript is for.
-const BUDGET_KB = 165;
+// A jump of about 9 kB usually means a client component imports cn() from
+// lib/utils, which brings tailwind-merge with it.
+const BUDGET_KB = 153;
 
-function htmlFiles(dir) {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory())
-      return entry.name === '_next' ? [] : htmlFiles(path);
-    return entry.name.endsWith('.html') ? [path] : [];
-  });
-}
-
-const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
-
-const rows = htmlFiles(out)
+const rows = outFiles('.html')
   .sort()
-  .map((file) => {
-    const html = readFileSync(file, 'utf8');
+  .map((name) => {
+    const html = readFileSync(join(out, name), 'utf8');
     const scripts = new Set(
       [...html.matchAll(/<script[^>]+src="(\/_next\/[^"]+\.js)"[^>]*>/g)]
         .filter((match) => !/nomodule/i.test(match[0]))
@@ -45,7 +35,7 @@ const rows = htmlFiles(out)
       gzip += gzipSync(code).length;
     }
     return {
-      page: '/' + relative(out, file).replaceAll('\\', '/'),
+      page: '/' + name.replaceAll('\\', '/'),
       scripts: scripts.size,
       raw: kb(raw),
       gzip: kb(gzip),

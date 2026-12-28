@@ -108,14 +108,21 @@
   }
 }
 
-/* The dash starts just before the line and ends just past it, then waits. */
+/* The light fades in at one end of its line, travels to the other end
+   (--dx and --dy, set on each light), fades out, then waits. */
 @keyframes network-pulse {
   from {
-    stroke-dashoffset: 0.12;
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  4%,
+  36% {
+    opacity: 1;
   }
   40%,
   to {
-    stroke-dashoffset: -1;
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
   }
 }
 
@@ -157,14 +164,11 @@
   }
 }
 
-/* A light that runs along one line of the network. The line needs
-   pathLength="1". Hidden unless it moves: standing still, it would look like
-   a stray mark. */
+/* A light that runs along one line of the network. Hidden unless it moves:
+   standing still, it would look like a stray mark. */
 @utility network-pulse {
   opacity: 0;
-  stroke-dasharray: 0.12 1.12;
   @media (prefers-reduced-motion: no-preference) {
-    opacity: 1;
-    animation: network-pulse 7s linear infinite both;
+    animation: network-pulse 7s linear infinite;
   }
 }
