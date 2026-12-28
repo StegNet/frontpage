@@ -31,11 +31,15 @@ export function Box({ children }: { children: ReactNode }) {
 }
 
 /** Label/value pairs, e.g. the controller's details. */
-export function Facts({ rows }: { rows: [ReactNode, ReactNode][] }) {
+export function Facts({
+  rows,
+}: {
+  rows: { label: string; value: ReactNode }[];
+}) {
   return (
     <dl className="grid gap-x-6 gap-y-3 rounded-xl p-6 text-sm ring-1 ring-foreground/10 sm:grid-cols-[max-content_1fr]">
-      {rows.map(([label, value], i) => (
-        <div key={i} className="contents">
+      {rows.map(({ label, value }) => (
+        <div key={label} className="contents">
           <dt className="font-medium text-foreground">{label}</dt>
           <dd>{value}</dd>
         </div>

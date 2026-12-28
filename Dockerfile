@@ -1,6 +1,7 @@
 # deps -> build (static export) -> caddy
 
-ARG BUN_IMAGE=oven/bun:1.2.23
+# Same Bun as "packageManager" in package.json; CI fails if they differ.
+ARG BUN_IMAGE=oven/bun:1.3.14
 FROM ${BUN_IMAGE} AS bun
 FROM node:26-slim AS deps
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun

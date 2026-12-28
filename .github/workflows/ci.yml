@@ -1,5 +1,8 @@
 name: CI
 
+# Code checks and a trial Docker build. The site build and the Playwright tests
+# run in snapshots.yml.
+
 on:
   push:
     branches: [main]
@@ -13,18 +16,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  format:
-    name: Prettier
+  check:
+    name: ${{ matrix.name }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Prettier
+            script: format:check
+          - name: ESLint
+            script: lint
+          - name: Type check
+            script: typecheck
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Check formatting
-        run: bun run format:check
+      - name: Run ${{ matrix.name }}
+        run: bun run ${{ matrix.script }}
+
+  docker:
+    name: Docker build
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Check the Dockerfile and package.json name the same Bun
+        run: |
+          version="$(jq -r .packageManager package.json | cut -d@ -f2)"
+          if ! grep -qx "ARG BUN_IMAGE=oven/bun:${version}" Dockerfile; then
+            echo "::error file=Dockerfile::package.json pins Bun ${version}, but BUN_IMAGE in the Dockerfile is different."
+            exit 1
+          fi
+
+      - name: Setup Blacksmith Builder
+        uses: useblacksmith/setup-docker-builder@v2
+        with:
+          # Own cache, so a pull request can't write into the layer cache that
+          # release builds read from.
+          cache-key: ${{ github.repository }}-ci
+
+      - name: Build the image without pushing it
+        uses: useblacksmith/build-push-action@v2
+        with:
+          context: .
+          push: false
+          provenance: false
