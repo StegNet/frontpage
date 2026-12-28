@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { ThemeProvider } from '@/components/theme-provider';
-import { ModeToggle } from '@/components/theme-switcher';
 import { Footer } from '@/components/footer';
+import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { PrivacyBanner } from '@/components/privacy-banner';
 import { SiteNav } from '@/components/site-nav';
 import { org } from '@/lib/org';
+import { themeScript } from '@/lib/theme';
 import './globals.css';
 
 const geistSans = Geist({
@@ -47,8 +47,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
+      // The theme script adds a class here before React starts.
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
@@ -85,20 +89,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             }),
           }}
         />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <SiteNav />
-          <div className="fixed top-4 right-4 z-50">
-            <ModeToggle />
-          </div>
-          {children}
-          <Footer />
-          <PrivacyBanner />
-        </ThemeProvider>
+        <SiteNav />
+        <div className="fixed top-4 right-4 z-50">
+          <ThemeToggle />
+        </div>
+        {children}
+        <Footer />
+        <PrivacyBanner />
       </body>
     </html>
   );
