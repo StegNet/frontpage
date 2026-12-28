@@ -24,7 +24,6 @@ docker-compose*.yml
 # Editor / tooling config
 .vscode
 .mcp.json
-components.json
 eslint.config.mjs
 
 # Docs & logs

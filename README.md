@@ -7,7 +7,7 @@ site, served by Caddy from a small Docker image and self-hosted behind Traefik.
 
 - **Next.js 16** (App Router) — exported to static HTML (`output: "export"`)
 - **Bun** — package manager and build runtime
-- **Tailwind CSS v4** + **shadcn** (Base UI) components
+- **Tailwind CSS v4**
 - **Sentry** — client error tracking, releases, source maps
 - **Caddy** — static file server in the runtime image
 
