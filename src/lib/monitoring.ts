@@ -3,7 +3,6 @@
 // monitoring, and session replay only once they allow replays. A no takes
 // effect at once, even while something is still downloading.
 
-import type { LogRecord, Sink } from '@logtape/logtape';
 import type { PrivacyChoices } from '@/lib/privacy-choices';
 import type { HeldError } from '@/lib/sentry';
 
@@ -15,10 +14,10 @@ let sentry: typeof import('@/lib/sentry') | undefined;
 
 // What goes wrong while the SDK downloads, reported once it starts. Only
 // collected while monitoring is allowed, and dropped if it's withdrawn.
-let held: { errors: HeldError[]; logs: LogRecord[] } | undefined;
+let held: HeldError[] | undefined;
 
 function holdError(event: Event) {
-  held?.errors.push(
+  held?.push(
     event instanceof PromiseRejectionEvent
       ? { error: event.reason, mechanism: 'onunhandledrejection' }
       : {
@@ -30,7 +29,7 @@ function holdError(event: Event) {
 
 function startHolding() {
   if (held) return;
-  held = { errors: [], logs: [] };
+  held = [];
   window.addEventListener('error', holdError);
   window.addEventListener('unhandledrejection', holdError);
 }
@@ -64,10 +63,8 @@ async function grant() {
       throw error;
     });
     if (!wanted.monitoring) return;
-    const released = stopHolding();
-    loaded.start(released?.errors);
+    loaded.start(stopHolding());
     sentry = loaded;
-    released?.logs.forEach((record) => loaded.sentrySink(record));
   } else {
     sentry.start();
   }
@@ -99,17 +96,10 @@ export function applyChoices(choices: PrivacyChoices) {
   return queue;
 }
 
-/** For LogTape: sends records to Sentry once it runs. */
-export const sentrySink: Sink = (record) => {
-  if (!wanted.monitoring) return;
-  if (sentry) sentry.sentrySink(record);
-  else held?.logs.push(record);
-};
-
 export function captureException(error: unknown) {
   if (!wanted.monitoring) return;
   if (sentry) sentry.captureException(error);
-  else held?.errors.push({ error });
+  else held?.push({ error });
 }
 
 export function captureRouterTransitionStart(

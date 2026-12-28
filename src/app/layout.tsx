@@ -6,7 +6,6 @@ import { Footer } from '@/components/footer';
 import { PrivacyBanner } from '@/components/privacy-banner';
 import { SiteNav } from '@/components/site-nav';
 import { org } from '@/lib/org';
-import { LoggerProvider } from '@/lib/logger-context';
 import './globals.css';
 
 const geistSans = Geist({
@@ -86,22 +85,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             }),
           }}
         />
-        <LoggerProvider>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <SiteNav />
-            <div className="fixed top-4 right-4 z-50">
-              <ModeToggle />
-            </div>
-            {children}
-            <Footer />
-            <PrivacyBanner />
-          </ThemeProvider>
-        </LoggerProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <SiteNav />
+          <div className="fixed top-4 right-4 z-50">
+            <ModeToggle />
+          </div>
+          {children}
+          <Footer />
+          <PrivacyBanner />
+        </ThemeProvider>
       </body>
     </html>
   );

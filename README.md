@@ -9,7 +9,6 @@ site, served by Caddy from a small Docker image and self-hosted behind Traefik.
 - **Bun** — package manager and build runtime
 - **Tailwind CSS v4** + **shadcn** (Base UI) components
 - **Sentry** — client error tracking, releases, source maps
-- **LogTape** — structured logging
 - **Caddy** — static file server in the runtime image
 
 ## Local development

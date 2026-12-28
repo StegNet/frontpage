@@ -2,37 +2,18 @@
 // monitoring: use it through src/lib/monitoring.ts.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
-import { getSentrySink } from '@logtape/sentry';
 import {
   addIntegration,
-  browserProfilingIntegration,
   browserTracingIntegration,
   captureException,
-  captureMessage,
   captureRouterTransitionStart,
-  getActiveSpan,
   getClient,
-  getIsolationScope,
   init,
-  logger,
   type replayIntegration,
 } from '@sentry/nextjs';
 import { environment } from '@/lib/environment';
 
 export { captureException, captureRouterTransitionStart };
-
-// Named imports, not the whole namespace, so session replay stays out of
-// this chunk.
-export const sentrySink = getSentrySink({
-  sentry: {
-    captureException,
-    captureMessage,
-    getActiveSpan,
-    getClient,
-    getIsolationScope,
-    logger,
-  },
-});
 
 export type HeldError = { error: unknown; mechanism?: string };
 
@@ -64,18 +45,12 @@ export function start(held: HeldError[] = []) {
       environment,
 
       // Session replay is added later, and only with consent (see startReplay).
-      integrations: [
-        browserTracingIntegration(),
-        browserProfilingIntegration(),
-      ],
-      tracePropagationTargets: [
-        'localhost',
-        /^\/api/,
-        /^https:\/\/stegnet\.com\/api/,
-      ],
+      integrations: [browserTracingIntegration()],
+      // The site has no backend to continue a trace, so no request gets
+      // trace headers.
+      tracePropagationTargets: [],
 
       tracesSampleRate: 1.0,
-      profileSessionSampleRate: 1.0,
       // Only used once the visitor has agreed to replays.
       replaysSessionSampleRate: 1.0,
       replaysOnErrorSampleRate: 1.0,
