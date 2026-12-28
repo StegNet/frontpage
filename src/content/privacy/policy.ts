@@ -5,9 +5,14 @@ import type { ReactNode } from 'react';
 export const policyVersion = '1.0';
 export const effective = { en: '4 December 2026', hr: '4. prosinca 2026.' };
 
+// Where each language's policy lives.
+export const policyRoutes = { en: '/privacy', hr: '/privacy/hr' } as const;
+
 /** One language's policy. en.tsx and hr.tsx each export one. */
 export type PolicyText = {
   lang: 'en' | 'hr';
+  /** The browser tab title and the description search engines show. */
+  page: { title: string; description: string };
   badge: string;
   title: string;
   meta: string;

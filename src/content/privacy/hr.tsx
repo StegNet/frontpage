@@ -19,6 +19,11 @@ const address = `${a.street}, ${a.postalCode} ${a.city}, ${a.region}, Hrvatska`;
 // Keep in step with en.tsx: same sections, same facts.
 export const hr: PolicyText = {
   lang: 'hr',
+  page: {
+    title: 'Politika privatnosti — StegNet',
+    description:
+      'Kako Udruga za digitalne tehnologije StegNet obrađuje osobne podatke na stegnet.com i u e-pošti te kako kontaktirati našeg službenika za zaštitu podataka.',
+  },
   badge: 'Privatnost',
   title: 'Politika privatnosti',
   meta: `Verzija ${policyVersion} · Na snazi od ${date}`,

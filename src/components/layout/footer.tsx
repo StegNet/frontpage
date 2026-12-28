@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PrivacySettingsButton } from '@/components/privacy-settings-button';
+import { PrivacySettingsButton } from '@/components/privacy/privacy-settings-button';
 import { footerLinks } from '@/content/navigation';
 import { formattedAddress, org } from '@/content/organisation';
 

@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
-import { PrivacyPolicy } from './policy';
+import { PrivacyPolicy } from '@/components/privacy/privacy-policy';
 import { en } from '@/content/privacy/en';
+import { policyRoutes } from '@/content/privacy/policy';
 
 export const metadata: Metadata = {
-  title: 'Privacy policy — StegNet',
-  description:
-    'How Udruga za digitalne tehnologije StegNet handles personal data on stegnet.com and in email, and how to reach our Data Protection Officer.',
-  alternates: {
-    canonical: '/privacy',
-    languages: { en: '/privacy', hr: '/privacy/hr' },
-  },
+  ...en.page,
+  alternates: { canonical: policyRoutes.en, languages: policyRoutes },
 };
 
 export default function Privacy() {
