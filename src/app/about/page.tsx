@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Mail } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { buttonClasses } from '@/components/ui/button';
 import {
   Card,
@@ -13,8 +11,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { IconTile } from '@/components/ui/icon-tile';
-import { CopyButton } from '@/components/copy-button';
-import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { CopyButton } from '@/components/ui/copy-button';
+import { Glow } from '@/components/layout/glow';
+import { PageHero } from '@/components/layout/page-hero';
+import { RevealOnScroll } from '@/components/layout/reveal-on-scroll';
+import { SectionHeading } from '@/components/layout/section-heading';
 import { audiences, facts, sections, steps } from '@/content/about';
 import { emailTemplates } from '@/content/emails';
 import { mailto } from '@/lib/mailto';
@@ -44,37 +45,6 @@ const officialDetails = [
   { label: 'Sjedište', value: formattedAddress, mono: false },
 ] as const;
 
-function SectionHeading({
-  id,
-  eyebrow,
-  title,
-  children,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className="reveal text-center">
-      <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
-        {eyebrow}
-      </p>
-      <h2
-        id={id}
-        className="mt-2 text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
-      >
-        {title}
-      </h2>
-      {children && (
-        <p className="mx-auto mt-2 max-w-xl text-sm text-balance text-muted-foreground sm:text-base">
-          {children}
-        </p>
-      )}
-    </div>
-  );
-}
-
 // Two wide cards per row (four narrow ones in a row looked cramped). A lone
 // last card is centred, so odd counts stay balanced.
 function PeopleList({ people }: { people: readonly Person[] }) {
@@ -88,8 +58,8 @@ function PeopleList({ people }: { people: readonly Person[] }) {
         >
           <Card className="h-full justify-center hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1">
             <CardContent className="flex items-center gap-4 sm:gap-5 sm:px-6">
-              <Avatar className="size-14 ring-2 ring-amber-500/30 ring-offset-2 ring-offset-card sm:size-16">
-                <AvatarFallback className="bg-gradient-to-br from-amber-500/15 to-fuchsia-500/15 text-lg font-medium text-foreground">
+              <Avatar className="size-14 ring-2 ring-glow-warm/30 ring-offset-2 ring-offset-card sm:size-16">
+                <AvatarFallback className="bg-gradient-to-br from-glow-warm/15 to-glow-pink/15 text-lg font-medium text-foreground">
                   {person.initials}
                 </AvatarFallback>
               </Avatar>
@@ -122,17 +92,10 @@ export default function About() {
     // scroll without making <main> a scroll container.
     <main className="relative flex flex-1 flex-col items-center overflow-x-clip px-4 py-24 sm:px-6">
       <RevealOnScroll />
-      <div
-        aria-hidden
-        className="animate-glow pointer-events-none absolute top-72 left-1/2 -z-10 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-amber-500/20 via-fuchsia-500/10 to-transparent blur-3xl sm:top-[22rem] sm:size-[40rem]"
-      />
+      <Glow className="top-72 left-1/2 size-[28rem] sm:top-[22rem] sm:size-[40rem]" />
 
       {/* Hero: who we are in one glance. */}
-      <header className="flex max-w-3xl flex-col items-center text-center">
-        <Badge className="mb-6 text-muted-foreground enter">About us</Badge>
-        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl enter enter-delay-75">
-          About StegNet
-        </h1>
+      <PageHero badge="About us" title="About StegNet" className="max-w-3xl">
         <p className="mt-4 max-w-2xl text-base text-balance text-muted-foreground sm:text-lg enter enter-delay-150">
           A volunteer-run, non-profit association from {org.address.city},
           Istria. We promote IT, computing and digital technologies, and help
@@ -176,7 +139,7 @@ export default function About() {
             ))}
           </ul>
         </nav>
-      </header>
+      </PageHero>
 
       {/* At a glance */}
       <section aria-label="At a glance" className="mt-14 w-full max-w-4xl">
@@ -216,7 +179,7 @@ export default function About() {
         <blockquote className="reveal relative mx-auto mt-8 max-w-3xl rounded-2xl bg-card px-6 py-8 text-center ring-1 ring-foreground/10 sm:px-10 sm:py-10">
           <span
             aria-hidden
-            className="absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-amber-500/60 to-transparent"
+            className="absolute inset-x-10 -top-px h-px bg-gradient-to-r from-transparent via-glow-warm/60 to-transparent"
           />
           <p className="text-xl leading-snug font-medium tracking-tight text-balance sm:text-2xl">
             To promote IT, computing and digital technologies, and to foster a
@@ -378,7 +341,7 @@ export default function About() {
               <dd className="flex min-w-0 items-center justify-between gap-1 sm:justify-end">
                 <a
                   href={`mailto:${org.email}`}
-                  className="min-w-0 truncate py-0.5 font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+                  className="min-w-0 truncate py-0.5 link"
                 >
                   {org.email}
                 </a>
@@ -396,7 +359,7 @@ export default function About() {
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-amber-500/20 via-fuchsia-500/15 to-transparent blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 size-72 -translate-x-1/2 rounded-full bg-gradient-to-tr from-glow-warm/20 via-glow-pink/15 to-transparent blur-3xl"
         />
         <div className="relative">
           <h2

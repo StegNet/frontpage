@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
+import { PageHero } from '@/components/layout/page-hero';
 import type { PolicyText } from '@/content/privacy/policy';
 
 export function PrivacyPolicy({ text }: { text: PolicyText }) {
@@ -7,13 +7,7 @@ export function PrivacyPolicy({ text }: { text: PolicyText }) {
     <main className="flex flex-1 flex-col items-center px-6 py-24">
       {/* lang marks the Croatian text for screen readers and translators. */}
       <article lang={text.lang} className="w-full max-w-3xl">
-        <header className="text-center">
-          <Badge className="mb-6 text-muted-foreground enter">
-            {text.badge}
-          </Badge>
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl enter enter-delay-75">
-            {text.title}
-          </h1>
+        <PageHero badge={text.badge} title={text.title}>
           <p className="mt-4 text-muted-foreground enter enter-delay-150">
             {text.meta}
           </p>
@@ -22,12 +16,12 @@ export function PrivacyPolicy({ text }: { text: PolicyText }) {
               href={text.other.href}
               hrefLang={text.other.lang}
               lang={text.other.lang}
-              className="inline-flex min-h-6 items-center font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+              className="inline-flex min-h-6 items-center link"
             >
               {text.other.label}
             </Link>
           </p>
-        </header>
+        </PageHero>
 
         <nav
           aria-label={text.contents}

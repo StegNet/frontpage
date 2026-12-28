@@ -118,7 +118,7 @@ export function PrivacyBanner() {
             <button
               type="button"
               onClick={() => setExpanded(true)}
-              className="inline-flex min-h-6 items-center font-medium underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
+              className="inline-flex min-h-6 items-center link"
             >
               More choices
             </button>

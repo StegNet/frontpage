@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { buttonClasses } from '@/components/ui/button';
-import { RevealOnScroll } from '@/components/reveal-on-scroll';
+import { Glow } from '@/components/layout/glow';
+import { RevealOnScroll } from '@/components/layout/reveal-on-scroll';
 import { emailTemplates } from '@/content/emails';
 import { ways, whatWeDo } from '@/content/home';
 import { mailto } from '@/lib/mailto';
@@ -14,9 +15,6 @@ const membershipLink = mailto(
   emailTemplates.membership.subject,
   emailTemplates.membership.body,
 );
-
-const textLink =
-  'font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground';
 
 // Representatives and the wider team are listed apart, like on the about page.
 function PeopleGroup({
@@ -91,10 +89,7 @@ export default function Home() {
       {/* Width cap lives here, not on <main>, so the glow is clipped by the viewport, not the column. */}
       <div className="relative mx-auto max-w-5xl">
         <RevealOnScroll />
-        <div
-          aria-hidden
-          className="animate-glow pointer-events-none absolute top-64 left-1/3 -z-10 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-amber-500/20 via-fuchsia-500/10 to-transparent blur-3xl sm:top-72 sm:size-[40rem]"
-        />
+        <Glow className="top-64 left-1/3 size-[28rem] sm:top-72 sm:size-[40rem]" />
 
         <section aria-labelledby="hero-title" className="pt-32 pb-16 sm:pt-40">
           <h1
@@ -119,7 +114,7 @@ export default function Home() {
             >
               Become a member
             </a>
-            <Link href="/about" className={textLink}>
+            <Link href="/about" className="link">
               About the association
             </Link>
           </div>
@@ -147,7 +142,7 @@ export default function Home() {
               <li key={way.title}>
                 <a
                   href={mailto(way.email.subject, way.email.body)}
-                  className={textLink}
+                  className="link"
                 >
                   {way.title}
                 </a>
@@ -179,7 +174,7 @@ export default function Home() {
             <PeopleGroup id="team" title="Team" people={team} />
             <Link
               href="/about#leadership"
-              className={cn(textLink, 'mt-6 inline-block text-sm')}
+              className="link mt-6 inline-block text-sm"
             >
               Meet the people
             </Link>
@@ -211,7 +206,7 @@ export default function Home() {
             </dl>
             <Link
               href="/about#details"
-              className={cn(textLink, 'mt-6 inline-block text-sm')}
+              className="link mt-6 inline-block text-sm"
             >
               All official details
             </Link>
