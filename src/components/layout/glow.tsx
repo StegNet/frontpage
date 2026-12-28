@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 /**
  * The soft amber and pink light behind a page. It is centred on the point

@@ -31,7 +31,7 @@ export function Mission() {
             className="reveal"
             style={{ animationDelay: `${i * 100}ms` }}
           >
-            <Card className="group h-full hover:shadow-md hover:ring-foreground/20 motion-safe:transition-all motion-safe:hover:-translate-y-1 md:items-center md:text-center">
+            <Card lift className="group h-full md:items-center md:text-center">
               <CardHeader className="grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 md:w-full md:grid-cols-1 md:justify-items-center md:gap-2">
                 <IconTile
                   icon={step.icon}

@@ -13,6 +13,12 @@ import { org } from '@/content/organisation';
 // The home page's text. The page title and subtitle are the association's
 // legal and English names from organisation.ts.
 
+// Also the default for a page that sets no title or description of its own.
+export const meta = {
+  title: org.name,
+  description: `${org.legalName} — ${org.alternateName}, Vinež, ${org.address.country}.`,
+};
+
 export const hero = {
   intro: `A non-profit association from ${org.address.city}, ${org.address.country}, promoting IT, computing and digital technologies as well as fostering a culture of innovation and entrepreneurship. Run by volunteers from the community.`,
   join: 'Become a member',

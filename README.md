@@ -48,8 +48,8 @@ src/
   content/        all text and data
   lib/            small helpers: theme, privacy choices, Sentry loading
 snapshots/        Playwright tests and the screenshots they take
-scripts/          js-size.mjs, the JavaScript size check, and precompress.mjs,
-                  which the image build runs to make Brotli and gzip copies
+scripts/          precompress.mjs, which the image build runs to make Brotli and
+                  gzip copies
 Caddyfile         how the built site is served, including security headers
 Dockerfile        builds the site and packs it with Caddy
 ```
@@ -62,7 +62,7 @@ The text and data in `src/content/`:
 | `people.ts`          | Leadership and team members                            |
 | `navigation.ts`      | The list of pages, read by the nav, footer and sitemap |
 | `emails.ts`          | Subjects and outlines for the ready-made emails        |
-| `home.ts`            | Home page text                                         |
+| `home.ts`            | Home page text, and the site's title and description   |
 | `about.ts`           | About page text                                        |
 | `contact.ts`         | Contact page text                                      |
 | `not-found.ts`       | 404 page text                                          |
@@ -146,11 +146,7 @@ bun run lint           # ESLint
 bun run typecheck      # TypeScript
 bun run build          # writes the site to out/
 bun run snapshots      # Playwright tests, against the build in out/
-node scripts/js-size.mjs
 ```
-
-The last one prints how much JavaScript each page loads on a first visit and
-fails if a page is over the budget set at the top of the script.
 
 ## Tests and screenshots
 

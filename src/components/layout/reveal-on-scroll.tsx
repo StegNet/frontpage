@@ -4,6 +4,8 @@ import { useEffect } from 'react';
 
 // Marks each `.reveal` element with data-revealed once it scrolls into view,
 // which starts its entrance animation (see `reveal` in globals.css).
+// A page that uses `reveal` renders this itself: in the layout it would run
+// once and miss the next page's elements.
 export function RevealOnScroll() {
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(

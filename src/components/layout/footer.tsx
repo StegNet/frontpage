@@ -1,12 +1,47 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { PrivacySettingsButton } from '@/components/privacy/privacy-settings-button';
 import { footerLinks } from '@/content/navigation';
-import { formattedAddress, org } from '@/content/organisation';
+import { formattedAddress, org, terms } from '@/content/organisation';
+import { cn } from '@/lib/cn';
 
 const version = process.env.NEXT_PUBLIC_APP_VERSION || 'dev';
 const commit = process.env.NEXT_PUBLIC_COMMIT_SHA || 'local';
 const shortCommit = commit.slice(0, 7);
 const hasRealCommit = commit !== 'local';
+
+// min-h-6: at least 24px tall, an easy tap target on phones.
+const navLink =
+  'inline-flex min-h-6 items-center px-1 hover:text-foreground hover:underline';
+
+/** "Label: value", with the value in the stronger colour. */
+function Fact({
+  label,
+  mono = false,
+  children,
+}: {
+  label: string;
+  mono?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      {/* One piece of text: split in two, the browser spaces it differently. */}
+      {`${label}: `}
+      <span className={cn('text-foreground', mono && 'font-mono')}>
+        {children}
+      </span>
+    </>
+  );
+}
+
+function EmailLink({ address }: { address: string }) {
+  return (
+    <a href={`mailto:${address}`} className="text-foreground hover:underline">
+      {address}
+    </a>
+  );
+}
 
 export function Footer() {
   return (
@@ -16,49 +51,33 @@ export function Footer() {
         className="mb-4 flex flex-wrap justify-center gap-x-2 gap-y-1"
       >
         {footerLinks.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            // min-h-6: at least 24px tall, an easy tap target on phones.
-            className="inline-flex min-h-6 items-center px-1 hover:text-foreground hover:underline"
-          >
+          <Link key={link.href} href={link.href} className={navLink}>
             {link.label}
           </Link>
         ))}
-        <PrivacySettingsButton className="inline-flex min-h-6 items-center px-1 hover:text-foreground hover:underline" />
+        <PrivacySettingsButton className={navLink} />
       </nav>
 
       <address className="not-italic">
         <p className="font-medium text-foreground">{org.legalName}</p>
         <p>{org.alternateName}</p>
         <p className="mt-2">
-          Sjedište: <span className="text-foreground">{formattedAddress}</span>
+          <Fact label={terms.seat}>{formattedAddress}</Fact>
         </p>
         <p>
-          Email:{' '}
-          <a
-            href={`mailto:${org.email}`}
-            className="text-foreground hover:underline"
-          >
-            {org.email}
-          </a>
+          Email: <EmailLink address={org.email} />
         </p>
         <p>
-          Data protection:{' '}
-          <a
-            href={`mailto:${org.dpo.email}`}
-            className="text-foreground hover:underline"
-          >
-            {org.dpo.email}
-          </a>
+          Data protection: <EmailLink address={org.dpo.email} />
         </p>
         <p className="mt-2">
-          OIB: <span className="font-mono text-foreground">{org.oib}</span>
+          <Fact label={terms.oib} mono>
+            {org.oib}
+          </Fact>
           {' · '}
-          Registarski broj:{' '}
-          <span className="font-mono text-foreground">
+          <Fact label={terms.registryNumber} mono>
             {org.registryNumber}
-          </span>
+          </Fact>
         </p>
       </address>
 

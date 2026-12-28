@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { cn } from '@/lib/cn';
 
 /** A small rounded square with an icon in it. Decorative, so hidden from screen readers. */
 export function IconTile({

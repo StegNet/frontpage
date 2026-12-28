@@ -14,15 +14,14 @@ RUN --mount=type=cache,target=/root/.bun/install/cache \
     bun install --frozen-lockfile
 
 FROM deps AS build
-WORKDIR /usr/src/app
 
 ARG VERSION
 ARG COMMIT_SHA
 ARG NEXT_PUBLIC_SENTRY_DSN
 
-# sentry.server/edge configs skipped — no server runtime in a static export
 # no `public/` dir: static assets (favicon, robots.txt) live under src/app.
-# Re-add `COPY public ./public` here if one is ever introduced.
+# If one is ever introduced, add `COPY public ./public` here and `!public`
+# to .dockerignore.
 COPY src ./src
 COPY tsconfig.json next.config.ts postcss.config.mjs ./
 
@@ -49,7 +48,6 @@ RUN node scripts/precompress.mjs
 
 # optional local hot-reload: docker build --target dev (bind-mount source)
 FROM deps AS dev
-WORKDIR /usr/src/app
 ENV NODE_ENV=development
 EXPOSE 3000
 CMD ["bun", "dev"]

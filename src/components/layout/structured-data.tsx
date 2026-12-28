@@ -1,4 +1,4 @@
-import { org } from '@/content/organisation';
+import { org, terms } from '@/content/organisation';
 
 const data = {
   '@context': 'https://schema.org',
@@ -12,12 +12,12 @@ const data = {
   identifier: [
     {
       '@type': 'PropertyValue',
-      propertyID: 'OIB',
+      propertyID: terms.oib,
       value: org.oib,
     },
     {
       '@type': 'PropertyValue',
-      propertyID: 'Registarski broj',
+      propertyID: terms.registryNumber,
       value: org.registryNumber,
     },
   ],
