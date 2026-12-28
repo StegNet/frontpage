@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { org } from '../src/lib/org';
+import { org } from '../src/content/organisation';
 
 test('security.txt points researchers to the security contact', async ({
   request,

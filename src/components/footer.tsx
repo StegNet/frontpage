@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PrivacySettingsButton } from '@/components/privacy-settings-button';
-import { formattedAddress, navLinks, org } from '@/lib/org';
+import { footerLinks } from '@/content/navigation';
+import { formattedAddress, org } from '@/content/organisation';
 
 const version = process.env.NEXT_PUBLIC_APP_VERSION || 'dev';
 const commit = process.env.NEXT_PUBLIC_COMMIT_SHA || 'local';
@@ -14,7 +15,7 @@ export function Footer() {
         aria-label="Footer"
         className="mb-4 flex flex-wrap justify-center gap-x-2 gap-y-1"
       >
-        {[...navLinks, { href: '/privacy', label: 'Privacy' }].map((link) => (
+        {footerLinks.map((link) => (
           <Link
             key={link.href}
             href={link.href}

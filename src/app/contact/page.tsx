@@ -4,15 +4,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
-  FileText,
-  Handshake,
   LockKeyhole,
   Mail,
   MapPin,
   Send,
-  ShieldCheck,
-  Users,
-  type LucideIcon,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { buttonClasses } from '@/components/ui/button';
@@ -26,8 +21,10 @@ import {
 import { IconTile } from '@/components/ui/icon-tile';
 import { CopyButton } from '@/components/copy-button';
 import { RevealOnScroll } from '@/components/reveal-on-scroll';
-import { emailTemplates, mailto } from '@/lib/mailto';
-import { formattedAddress, org } from '@/lib/org';
+import { topics } from '@/content/contact';
+import { emailTemplates } from '@/content/emails';
+import { mailto } from '@/lib/mailto';
+import { formattedAddress, org } from '@/content/organisation';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
@@ -40,39 +37,6 @@ export const metadata: Metadata = {
 };
 
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formattedAddress)}`;
-
-const topics: {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  subject: string;
-  body: string;
-}[] = [
-  {
-    title: 'Membership',
-    description: 'Joining the association or questions about being a member.',
-    icon: Users,
-    ...emailTemplates.membership,
-  },
-  {
-    title: 'Collaboration',
-    description: 'Partnerships, joint projects, events or sponsorship.',
-    icon: Handshake,
-    ...emailTemplates.collaboration,
-  },
-  {
-    title: 'Security report',
-    description: 'Responsibly disclose a vulnerability in one of our systems.',
-    icon: ShieldCheck,
-    ...emailTemplates.security,
-  },
-  {
-    title: 'Official matters',
-    description: 'Invoices, documents and administrative correspondence.',
-    icon: FileText,
-    ...emailTemplates.official,
-  },
-];
 
 const officialDetails = [
   { label: 'Legal name', value: org.legalName, mono: false },

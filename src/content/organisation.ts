@@ -1,5 +1,5 @@
-// Single source of truth for the association's legal / contact details.
-// Rendered on the homepage, in the footer and in the Organization JSON-LD.
+// The association's legal and contact details. Shown across the site, in the
+// privacy policy and in the Organization JSON-LD.
 export const org = {
   name: 'StegNet',
   legalName: 'Udruga za digitalne tehnologije StegNet',
@@ -31,48 +31,4 @@ export const org = {
   },
 } as const;
 
-// People authorised to represent the association.
-export const leadership = [
-  {
-    name: 'Max Lucas Gobo',
-    initials: 'MG',
-    roles: ['President', 'Information Security Lead'],
-    title: 'Predsjednik udruge',
-  },
-  {
-    name: 'Noa Hrvat',
-    initials: 'NH',
-    roles: ['Vice President'],
-    title: 'Podpredsjednik udruge',
-  },
-  {
-    name: 'Adrian Franković',
-    initials: 'AF',
-    roles: ['Secretary'],
-    title: 'Tajnik udruge',
-  },
-] as const;
-
-// People who help run the association but don't represent it.
-export const team = [
-  {
-    name: 'Tonka Baša',
-    initials: 'TB',
-    roles: ['PR Manager'],
-    title: 'Voditeljica odnosa s javnošću',
-  },
-  {
-    name: 'Karlo Babić',
-    initials: 'KB',
-    roles: ['Data Protection Officer'],
-    title: 'Službenik za zaštitu podataka',
-  },
-] as const;
-
 export const formattedAddress = `${org.address.street}, ${org.address.postalCode} ${org.address.city}, ${org.address.region}, ${org.address.country}`;
-
-export const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-] as const;

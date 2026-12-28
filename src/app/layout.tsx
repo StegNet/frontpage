@@ -4,7 +4,7 @@ import { Footer } from '@/components/footer';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { PrivacyBanner } from '@/components/privacy-banner';
 import { SiteNav } from '@/components/site-nav';
-import { org } from '@/lib/org';
+import { org } from '@/content/organisation';
 import { themeScript } from '@/lib/theme';
 import './globals.css';
 

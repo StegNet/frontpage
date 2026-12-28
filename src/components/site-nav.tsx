@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { navLinks } from '@/lib/org';
+import { navLinks } from '@/content/navigation';
 import { cn } from '@/lib/utils';
 
 export function SiteNav() {

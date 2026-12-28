@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { navLinks } from '../src/lib/org';
+import { navLinks } from '../src/content/navigation';
 
 for (const { href, label } of navLinks) {
   test(`main nav marks ${label} as the current page`, async ({ page }) => {
