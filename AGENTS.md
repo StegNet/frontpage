@@ -52,7 +52,7 @@ bun run build
 bun run snapshots
 ```
 
-CI runs the same checks. After a build, `node scripts/js-size.mjs` prints how much JavaScript each page loads and fails if a page is over the budget set in that file. CI runs it too.
+CI runs the same checks.
 
 Bun's version is set in two places that must match: `packageManager` in `package.json` and `BUN_IMAGE` in the `Dockerfile`. Write `bun.lock` with that version, because a lockfile from another Bun version has broken CI before.
 
