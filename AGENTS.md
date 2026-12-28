@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
@@ -53,3 +53,11 @@ bun run snapshots
 CI runs the same checks. After a build, `node scripts/js-size.mjs` prints how much JavaScript each page loads and fails if a page is over the budget set in that file. CI runs it too.
 
 Bun's version is set in two places that must match: `packageManager` in `package.json` and `BUN_IMAGE` in the `Dockerfile`. Write `bun.lock` with that version, because a lockfile from another Bun version has broken CI before.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
