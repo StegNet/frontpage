@@ -28,17 +28,17 @@ These apply to everyone working in this repository, people and AI agents alike.
 src/
   app/            routes only; each page puts sections together
   components/
-    ui/           small reusable parts: Button, Card, Badge, IconTile
-    layout/       SiteNav, Footer, ThemeToggle, Glow
-    sections/     Hero, PeopleList, OfficialDetails, ...
-    privacy/      the consent banner and the parts of the policy page
-  content/        all text and data: organisation, people, page copy, policy
-  lib/            small helpers
+    ui/           small reusable parts: Button, Card, Badge, Avatar, IconTile, Divider, CopyButton
+    layout/       what every page shares: SiteNav, Footer, ThemeToggle, PageHero, Section, Glow
+    sections/     the parts of each page, one folder per page; PeopleList and
+                  OfficialDetails are used by more than one page
+    privacy/      the consent banner and the policy page
+  content/        all text and data: organisation, people, navigation, emails,
+                  one file per page, and the privacy policy in privacy/
+  lib/            small helpers: theme, privacy choices, Sentry loading, mailto
 ```
 
 Changing a text or adding a team member should mean editing one file in `src/content/`.
-
-The code is being moved to this layout step by step, so some older files don't follow it yet. New code does.
 
 ## Before opening a pull request
 
@@ -50,6 +50,6 @@ bun run build
 bun run snapshots
 ```
 
-CI runs the same checks. After a build, `node scripts/js-size.mjs` prints how much JavaScript each page loads.
+CI runs the same checks. After a build, `node scripts/js-size.mjs` prints how much JavaScript each page loads and fails if a page is over the budget set in that file. CI runs it too.
 
 Bun's version is set in two places that must match: `packageManager` in `package.json` and `BUN_IMAGE` in the `Dockerfile`. Write `bun.lock` with that version, because a lockfile from another Bun version has broken CI before.
