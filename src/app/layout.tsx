@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/footer';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { PrivacyBanner } from '@/components/privacy/privacy-banner';
 import { SiteNav } from '@/components/layout/site-nav';
-import { org } from '@/content/organisation';
+import { StructuredData } from '@/components/layout/structured-data';
 import { themeScript } from '@/lib/theme';
 import './globals.css';
 
@@ -54,41 +54,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'NGO',
-              name: org.name,
-              legalName: org.legalName,
-              alternateName: org.alternateName,
-              url: org.url,
-              email: org.email,
-              taxID: org.oib,
-              identifier: [
-                {
-                  '@type': 'PropertyValue',
-                  propertyID: 'OIB',
-                  value: org.oib,
-                },
-                {
-                  '@type': 'PropertyValue',
-                  propertyID: 'Registarski broj',
-                  value: org.registryNumber,
-                },
-              ],
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: org.address.street,
-                postalCode: org.address.postalCode,
-                addressLocality: org.address.city,
-                addressRegion: org.address.region,
-                addressCountry: org.address.countryCode,
-              },
-            }),
-          }}
-        />
+        <StructuredData />
         <SiteNav />
         <div className="fixed top-4 right-4 z-50">
           <ThemeToggle />

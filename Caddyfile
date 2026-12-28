@@ -36,8 +36,11 @@
 		# 'unsafe-inline' (nonces need a server). Errors only go to Sentry's EU
 		# region, as the privacy policy says. Cloudflare's own scripts load
 		# from /cdn-cgi/ on this domain, so 'self' covers them. Session replay
-		# (only with consent) compresses in a blob: worker.
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.ingest.de.sentry.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+		# (only with consent) compresses in a blob: worker. script-src-attr
+		# takes inline handlers (onclick="...") back out of 'unsafe-inline':
+		# nothing here uses them, and they are the usual way injected markup
+		# runs code.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.ingest.de.sentry.io; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
 		Strict-Transport-Security "max-age=31536000"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
 		Cross-Origin-Opener-Policy "same-origin"
