@@ -32,3 +32,12 @@ export const org = {
 } as const;
 
 export const formattedAddress = `${org.address.street}, ${org.address.postalCode} ${org.address.city}, ${org.address.region}, ${org.address.country}`;
+
+// The rows under "Official details" on the about page. `mono` marks numbers.
+export const officialDetails = [
+  { label: 'Legal name', value: org.legalName, mono: false },
+  { label: 'English name', value: org.alternateName, mono: false },
+  { label: 'OIB', value: org.oib, mono: true },
+  { label: 'Registarski broj', value: org.registryNumber, mono: true },
+  { label: 'Sjedište', value: formattedAddress, mono: false },
+] as const;
