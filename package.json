@@ -13,24 +13,24 @@
     "snapshots:upload": "bunx @sentry/cli@3.7.0 snapshots upload snapshots/out --app-id frontpage-web"
   },
   "dependencies": {
-    "@sentry/nextjs": "^11.23.0",
+    "@sentry/nextjs": "^11.29.0",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.87.0",
-    "next": "16.5.0",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.5.0",
-    "prettier": "3.10.2",
+    "eslint-config-next": "16.5.3",
+    "prettier": "3.10.3",
     "serve": "14.2.8",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.2"
